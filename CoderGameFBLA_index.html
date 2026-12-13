@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding Lab | FBLA Team Guide</title>
+<style>
+
+:root{--navy:#1e2a5a;--teal:#17a398;--blue:#2459a6;--gold:#f49d2c;--ink:#1d2939;--muted:#667085;--bg:#f4f7fb;--card:#fff;--line:#dce4ef;--green:#16794b;--red:#b42318;--purple:#8b4fc9;--magenta:#e0447c}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#1e2a5a,#17a398);color:#fff;padding:28px 20px}
+.hero{max-width:1120px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:.75rem;color:#ffe2b8;font-weight:bold}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:8px 0}.hero p{max-width:740px;color:#e8f6f4;font-size:1.08rem}
+.herobtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.countdown{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.countdown div{background:#ffffff1f;border:1px solid #ffffff40;border-radius:10px;padding:8px 12px;font-size:.9rem}.countdown b{font-size:1.3rem;color:#ffe2b8}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;overflow-x:auto}
+.navinner{max-width:1120px;margin:auto;display:flex;gap:6px;padding:8px 12px;white-space:nowrap}
+nav a{color:var(--navy);text-decoration:none;padding:9px 12px;border-radius:8px;font-size:.9rem;font-weight:bold}nav a:hover{background:#e6f6f4}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.intro{background:#fff4e3;border-left:5px solid var(--gold);padding:14px 18px;border-radius:10px;margin-bottom:22px}
+.alert{background:#fdecea;border-left:5px solid var(--red);padding:14px 18px;border-radius:10px;margin:14px 0}
+.section{margin:34px 0;scroll-margin-top:76px}.section h2{color:var(--navy);font-size:1.7rem;margin-bottom:6px}.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #18345b0a}
+.card h3{margin:0 0 7px;color:var(--navy)}.card h4{margin:16px 0 6px;color:var(--navy)}.tag{display:inline-block;background:#e6f6f4;color:#0f6f67;border-radius:99px;padding:3px 9px;font-size:.75rem;font-weight:bold;margin-bottom:8px}
+.tag.canva{background:#efe5fb;color:#6a34a8}.tag.gs{background:#eaf1ff;color:#214f91}
+.step{display:flex;gap:12px;margin:14px 0}.num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:bold;color:#172b4d}
+button,select,input,textarea{font:inherit}button{background:var(--teal);color:white;border:0;padding:10px 14px;border-radius:9px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.07)}button.secondary{background:#e6f6f4;color:#0f6f67}button.gold{background:var(--gold);color:#172b4d}button.small{padding:6px 10px;font-size:.85rem}button.danger{background:#fdecea;color:var(--red)}button.navy{background:var(--navy)}
+label{font-weight:bold;font-size:.92rem;display:block;margin:10px 0 4px}
+input[type=text],input[type=url],input[type=date],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid #bac8d9;border-radius:8px;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+input[type=color]{width:52px;height:40px;border:1px solid #bac8d9;border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.result{padding:10px 12px;background:#eef8f2;border-radius:8px;color:#155d3c;margin-top:10px}.result.bad{background:#fdecea;color:var(--red)}.result.warn{background:#fff4dc;color:#7a4b00}
+.fig{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:14px 0}.fig svg{width:100%;height:auto;display:block}.fig figcaption{color:#475467;font-size:.9rem;margin-top:8px}
+ul.checklist{list-style:none;padding:0;margin:8px 0}
+ul.checklist li{border:1px solid var(--line);border-radius:9px;margin:6px 0;background:#fff;transition:background .15s}
+ul.checklist li label{display:flex;gap:10px;align-items:flex-start;font-weight:normal;margin:0;padding:9px 11px;cursor:pointer;font-size:.95rem}
+ul.checklist input{width:20px;height:20px;flex:0 0 20px;margin-top:1px;accent-color:var(--green);cursor:pointer}
+ul.checklist li.done{background:#eef8f2;border-color:#b7e1c9}ul.checklist li.done span{color:#4b6a5a;text-decoration:line-through;text-decoration-color:#8cc4a5}
+.progress{display:flex;align-items:center;gap:10px;margin:10px 0 4px}.progress .bar{flex:1;height:10px;background:#e4eaf3;border-radius:99px;overflow:hidden}.progress .bar span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}.progress small{font-weight:bold;color:var(--green);white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.fact{background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center}.fact b{display:block;font-size:1.6rem;color:var(--gold)}.fact span{font-size:.88rem;color:#dfe8f7}
+.tablewrap{overflow-x:auto}table.tool{width:100%;border-collapse:collapse;min-width:620px}table.tool th{background:#e6f6f4;color:var(--navy);text-align:left;padding:8px;font-size:.85rem}table.tool td{padding:6px;border-bottom:1px solid var(--line);vertical-align:top}table.tool input[type=text],table.tool select{padding:7px;font-size:.9rem}table.tool td.c{text-align:center}
+table.plain{width:100%;border-collapse:collapse}table.plain th,table.plain td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.94rem}table.plain th{background:#f4f7fb;color:var(--navy)}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.scorebox{position:sticky;top:58px;z-index:3;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:12px 0}
+.scorebox .big{font-size:2rem;font-weight:bold;color:var(--gold)}.scorebox .parts{display:flex;flex-wrap:wrap;gap:8px}.scorebox .parts span{background:#ffffff1c;border-radius:99px;padding:4px 10px;font-size:.85rem}
+.rubgroup{border-top:1px solid var(--line);padding-top:6px;margin-top:10px}.rubgroup h4{display:flex;justify-content:space-between;gap:8px;margin:10px 0 2px}.rubgroup h4 em{font-style:normal;color:var(--teal);white-space:nowrap}
+.toolpick{display:flex;gap:8px;flex-wrap:wrap}.toolpick button{background:#eef2f7;color:var(--navy)}.toolpick button.on{background:var(--navy);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{background:#eef2f7;color:var(--navy)}.tabs button.on{background:var(--purple);color:#fff}.tabs button.on.gsb{background:var(--blue)}
+.tabpanel{display:none}.tabpanel.on{display:block}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:#fff}
+.sample{border-radius:12px;padding:20px;margin-top:12px;border:1px solid var(--line)}.sample h3{margin:0 0 6px}.sample p{margin:0 0 10px}.sample .btn{display:inline-block;padding:9px 14px;border-radius:8px;font-weight:bold}
+.entry{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;margin:8px 0}.entry .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.entry h4{margin:0;color:var(--navy)}.entry p{margin:6px 0;font-size:.93rem;color:#344054}.entry .src{font-size:.85rem;color:#475467;word-break:break-word}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.76rem;font-weight:bold;background:#e6f6f4;color:#0f6f67;margin-right:4px}.pill.warn{background:#fff4dc;color:#7a4b00}.pill.bad{background:#fdecea;color:var(--red)}
+.coverage{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}.cov{border-radius:10px;padding:8px 10px;font-size:.88rem;font-weight:bold;border:1px solid var(--line);background:#fff}.cov.ok{background:#eef8f2;color:#155d3c;border-color:#b7e1c9}.cov.miss{background:#fff4dc;color:#7a4b00}
+.timerbox{background:#101827;color:#fff;border-radius:14px;padding:20px;text-align:center}.timerbox .phase{color:#ffe2b8;font-weight:bold;letter-spacing:1px;text-transform:uppercase}.timerbox .clock{font-size:clamp(3rem,12vw,5.5rem);font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.timerbox.warn{background:#7a4b00}.timerbox.over{background:#7a1a12}.timerbox .msg{min-height:1.4em;color:#dfe8f7}
+.phases{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}.phases span{padding:4px 10px;border-radius:99px;background:#22324d;font-size:.82rem}.phases span.on{background:var(--gold);color:#172b4d;font-weight:bold}
+.qcard{background:#101827;color:#fff;border-radius:14px;padding:22px;min-height:120px;display:grid;place-items:center;text-align:center;font-size:1.2rem;font-weight:bold}
+.outline-row{border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin:12px 0}.outline-row .time{color:var(--muted);font-size:.85rem;font-weight:bold}
+.quizq{border-top:1px solid var(--line);padding:12px 0}.quizq p{font-weight:bold;margin:0 0 8px}.quizq label{font-weight:normal;display:inline-flex;align-items:center;gap:7px;margin:5px 12px 5px 0}
+.quizq .explain{display:none;font-size:.92rem;padding:8px 10px;border-radius:8px;margin-top:6px}.quizq.right .explain{display:block;background:#eef8f2;color:#155d3c}.quizq.wrong .explain{display:block;background:#fdecea;color:var(--red)}
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.term{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}.term b{color:var(--navy)}.term p{margin:4px 0 0;color:#475467;font-size:.92rem}
+.bell{border-left:5px solid var(--teal)}.bell .who{font-size:.8rem;font-weight:bold;color:var(--muted)}
+footer{background:var(--navy);color:#e5edfb;padding:25px 18px;text-align:center;margin-top:45px}a{color:#2459a6}
+kbd{background:#eef2f7;border:1px solid #c9d3e0;border-radius:4px;padding:0 5px;font-size:.85em}
+@media(max-width:600px){main{padding:0 12px}.card{padding:15px}.scorebox{top:52px;padding:10px 14px}.scorebox .big{font-size:1.5rem}}
+@media print{nav,.herobtns,button,.noprint,.scorebox{display:none!important}body{background:#fff}.card,.fig{box-shadow:none;break-inside:avoid}header{background:#fff;color:#000}header p,.eyebrow{color:#333}.tabpanel{display:block!important}}
+
+header{background:linear-gradient(120deg,#1e2a5a,#8b4fc9)}
+.concept{border-left:5px solid var(--purple)}.concept .where{background:#f3ecfb;border-radius:8px;padding:8px 10px;font-size:.92rem;margin-top:8px}
+.order{display:inline-flex;margin:4px 6px 4px 0}
+details.drill{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}details.drill summary{cursor:pointer;font-weight:bold;color:var(--navy);padding:12px 14px;list-style-position:inside}details.drill[open] summary{border-bottom:1px solid var(--line);background:#f4f7fb}details.drill>*:not(summary){margin-left:14px;margin-right:14px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+
+.printval{display:none}
+#printToast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2939;color:#fff;padding:12px 16px;border-radius:10px;font-size:.92rem;z-index:50;max-width:92vw;box-shadow:0 6px 20px #0004;display:none}
+@media print{
+ header{background:#fff!important;color:#000!important;padding:0 0 10px}header h1,header .hero p{color:#000!important}
+ .countdown div{background:none!important;border:1px solid #999!important;color:#000}.countdown b{color:#000!important}
+ .tablewrap{overflow:visible!important}table.tool{min-width:0!important;font-size:9pt;table-layout:auto}table.tool th{width:auto!important}table.tool th:first-child{width:24px!important}
+ table.tool input[type=text],table.tool input[type=number],table.tool input[type=date],table.tool select{display:none!important}
+ .printval{display:block;white-space:pre-wrap;word-break:break-word;font-size:9pt}
+ textarea{overflow:visible!important;resize:none}
+ .card{break-inside:auto!important}.fig,ul.checklist li,table tr,.step,.entry,.term,.fact,.outline-row,.quizq,details.drill summary{break-inside:avoid}
+ h2,h3,h4,.rubgroup h4{break-after:avoid}
+ .section{margin:18px 0}#printToast{display:none!important}
+ a[href^="http"]::after{content:" (" attr(href) ")";font-size:8pt;color:#555;word-break:break-all}
+ nav a::after,button::after{content:""}
+}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">Team learning lab • Grade 8 • FBLA Exploring Coding &amp; Programming</div>
+<h1>Code an Adventure.<br>Explore Your Community.</h1>
+<p>Your team's guide for planning, coding, testing, and presenting <b>Habitat Hunt: AI Wristband Adventure Passport</b>. This page is also your team notebook. Everything you type and check saves automatically on this device.</p>
+<div class="countdown" id="countdown"></div>
+<div class="herobtns"><a href="#rubric"><button class="gold" type="button">See our score tracker</button></a><a href="#plan"><button class="secondary" type="button">Open our team plan</button></a><a href="https://createai.microbit.org/" target="_blank" rel="noopener"><button class="secondary" type="button">Open CreateAI ↗</button></a><a href="https://makecode.microbit.org/" target="_blank" rel="noopener"><button class="secondary" type="button">Open MakeCode ↗</button></a><button class="secondary" type="button" onclick="window.print()">Print our plan</button></div>
+</div></header>
+<nav><div class="navinner">
+<a href="#start">Start Here</a><a href="#rules">Event Rules</a><a href="#gameplan">Game Plan</a><a href="#rubric">Score Tracker</a><a href="#plan">Team Plan</a><a href="#research">Research</a><a href="#concepts">Coding Concepts</a><a href="#tutorials">Tutorials</a><a href="#build">Build Steps</a><a href="#stuck">Stuck Players</a><a href="#ai">AI Training</a><a href="#test">Test It</a><a href="#docs">Documentation</a><a href="#video">Demo Video</a><a href="#present">Presentation</a><a href="#quiz">Check Yourself</a><a href="#glossary">Key Terms</a>
+</div></nav>
+<main>
+<div class="intro"><b>Important:</b> Your plans and checkmarks are saved only in this browser on this device. Pick <b>one team laptop</b> for this page, or use <b>Download backup</b> at the bottom every week and save the file to Google Drive. This guide gives hints, not finished code. Your team must write the program yourselves. Adults can give feedback, but they can't build it for you.</div>
+
+<section class="section" id="start"><h2>1. Start Here: Our Project</h2>
+<div class="grid2">
+<div class="card"><h3>Our team</h3>
+<div class="team">
+<div><label for="m1">Member 1</label><input type="text" id="m1" data-save="m1" placeholder="Name"><input type="text" data-save="r1" placeholder="Main job (e.g., AI + passport code)" style="margin-top:6px" aria-label="Member 1 job"></div>
+<div><label for="m2">Member 2</label><input type="text" id="m2" data-save="m2" placeholder="Name"><input type="text" data-save="r2" placeholder="Main job (e.g., beacons + radio)" style="margin-top:6px" aria-label="Member 2 job"></div>
+<div><label for="m3">Member 3</label><input type="text" id="m3" data-save="m3" placeholder="Name (if you have one)"><input type="text" data-save="r3" placeholder="Main job (e.g., riddles, dioramas, report)" style="margin-top:6px" aria-label="Member 3 job"></div>
+</div>
+<p style="font-size:.9rem;color:var(--muted)">Everyone should understand all of the code. Judges can ask any team member about any part.</p></div>
+<div class="card"><h3>The idea in one paragraph</h3>
+<p>Habitat Hunt is a scavenger hunt through your community. Players get a clue card with riddles made from <b>real local facts</b>. Each riddle leads to a "habitat": a micro:bit beacon inside a small diorama of a real place. Players wear a micro:bit <b>passport</b> on their wrist. Near a habitat, it gives hot/cold hints. At the habitat, a hidden creature appears, and the player does the move the riddle hinted at. An <b>AI model</b> recognizes the move, the creature is caught, and the habitat says what visitor number the player is. At the <b>Finish Line</b>, the passport sends its log to a laptop, which shows a passport certificate.</p></div>
+</div>
+<figure class="fig"><svg viewBox="0 0 760 290" role="img" aria-label="System diagram: wrist passport talks by radio to three habitat beacons, then sends its log to the Finish Line micro:bit plugged into a laptop">
+<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8b4fc9"/></marker></defs>
+<g font-family="Arial" text-anchor="middle">
+<g><rect x="20" y="20" width="150" height="72" rx="10" fill="#17a398"/><text x="95" y="50" fill="#fff" font-size="15" font-weight="bold">Habitat 1</text><text x="95" y="72" fill="#eafffb" font-size="12">Library • Bookworm</text>
+<rect x="20" y="108" width="150" height="72" rx="10" fill="#17a398"/><text x="95" y="138" fill="#fff" font-size="15" font-weight="bold">Habitat 2</text><text x="95" y="160" fill="#eafffb" font-size="12">Park • Trail Fox</text>
+<rect x="20" y="196" width="150" height="72" rx="10" fill="#17a398"/><text x="95" y="226" fill="#fff" font-size="15" font-weight="bold">Habitat 3</text><text x="95" y="248" fill="#eafffb" font-size="12">Museum • Relic Owl</text></g>
+<text x="95" y="286" font-size="12" fill="#475467">beacon micro:bits (V1 OK)</text>
+<rect x="290" y="96" width="170" height="96" rx="14" fill="#8b4fc9"/><rect x="335" y="80" width="80" height="16" rx="4" fill="#5d2f94"/><rect x="335" y="192" width="80" height="16" rx="4" fill="#5d2f94"/>
+<text x="375" y="130" fill="#fff" font-size="17" font-weight="bold">Passport</text><text x="375" y="152" fill="#f3e9ff" font-size="12">wrist micro:bit V2</text><text x="375" y="172" fill="#f3e9ff" font-size="12">AI model + radio + log</text>
+<g stroke="#8b4fc9" stroke-width="2.5" stroke-dasharray="6 5" fill="none"><path d="M172 56 L288 120"/><path d="M172 144 L288 144"/><path d="M172 232 L288 168"/></g>
+<text x="246" y="62" font-size="12" fill="#5d2f94">ID + signal</text>
+<text x="230" y="138" font-size="12" fill="#5d2f94">visitor #</text>
+<rect x="540" y="110" width="90" height="68" rx="10" fill="#f49d2c"/><text x="585" y="140" fill="#172b4d" font-size="14" font-weight="bold">Finish</text><text x="585" y="158" fill="#172b4d" font-size="14" font-weight="bold">Line</text>
+<path d="M462 144 H534" stroke="#8b4fc9" stroke-width="3" marker-end="url(#ar)"/><text x="498" y="134" font-size="12" fill="#5d2f94">radio log</text>
+<rect x="650" y="96" width="100" height="70" rx="6" fill="#1e2a5a"/><rect x="640" y="166" width="118" height="10" rx="3" fill="#1e2a5a"/><text x="700" y="128" fill="#fff" font-size="12" font-weight="bold">Laptop</text><text x="700" y="146" fill="#ffe2b8" font-size="11">certificate</text>
+<path d="M632 144 H648" stroke="#1e2a5a" stroke-width="3"/><text x="640" y="200" font-size="12" fill="#475467">USB</text>
+</g></svg><figcaption>How the parts talk to each other. Every device uses the same radio group. Nothing needs the internet.</figcaption></figure>
+<div class="card"><h3>How one round works</h3>
+<div class="step"><div class="num">1</div><div><b>Get the clue card.</b> Three riddles, solved in any order. The card never names the place or the creature.</div></div>
+<div class="step"><div class="num">2</div><div><b>Solve and walk.</b> Riddle line 1 leads to the place. The passport shows "?" when a habitat is close.</div></div>
+<div class="step"><div class="num">3</div><div><b>Reveal.</b> Inside the catch zone, the creature's icon and name appear for the first time.</div></div>
+<div class="step"><div class="num">4</div><div><b>Catch.</b> Do the move hinted in riddle line 2. Right move = caught. Wrong move = "Not quite," try again.</div></div>
+<div class="step"><div class="num">5</div><div><b>Visitor number.</b> The habitat adds 1 to its count and radios back "You are visitor #12."</div></div>
+<div class="step"><div class="num">6</div><div><b>Finish Line.</b> The passport sends its log to the laptop, and the certificate appears.</div></div>
+</div>
+</section>
+
+<section class="section" id="rules"><h2>2. Event Rules and Key Dates</h2>
+<p class="sub">From the 2026–2027 Georgia FBLA middle school guidelines. Your adviser has the official copy. Follow it if anything here is different.</p>
+<div class="facts">
+<div class="fact"><b>Jan 19</b><span>Demo video link due (Blue Panda)</span></div>
+<div class="fact"><b>7:00</b><span>max video; judges stop watching at 7:00</span></div>
+<div class="fact"><b>Feb 22</b><span>State conference (SLC) presentation</span></div>
+<div class="fact"><b>7 + 3</b><span>minutes to present, then questions</span></div>
+<div class="fact"><b>6:00</b><span>timekeeper's warning; stop at 7:00</span></div>
+<div class="fact"><b>110</b><span>total points</span></div>
+</div>
+<div class="card"><span class="tag">2026–2027 topic</span><h3>Adventure Awaits: Community Adventure Passport</h3>
+<p>Design and code a new interactive program that encourages users to explore destinations and activities in their local community. Your program should help users <b>discover destinations</b>, <b>track their experiences</b>, and <b>engage with their community</b> through an <b>organized and interactive</b> experience.</p>
+<p><i>How can technology inspire people to explore their community and turn local experiences into memorable adventures?</i></p></div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Round 1: Demonstration video</h3><ul>
+<li>Record a video demonstrating your program. 7 minutes maximum; aim for 6:30.</li>
+<li>Show and explain how the program was <b>developed</b>, how easy it is to <b>use</b>, and how it <b>works</b>.</li>
+<li>Upload to YouTube as <b>Unlisted</b>. Your adviser submits the link through Blue Panda by <b>January 19</b>.</li>
+<li>Any programming language is allowed. MakeCode and CreateAI are fine.</li></ul></div>
+<div class="card"><h3>Round 2: Live presentation</h3><ul>
+<li>7 minutes, with a warning at 6 minutes. Stop immediately at 7:00. Then 3 minutes of questions.</li>
+<li><b>No internet.</b> The program must run on its own, offline, with no errors.</li>
+<li><b>One or two personal devices</b> (laptop, tablet, phone, or monitor up to 17"). If two, one faces the judges.</li>
+<li>No projectors and no external speakers. Visual aids are allowed, but nothing can be left with the judges.</li>
+<li>Bring <b>documentation</b>: a readme file, source code, libraries/extensions used, and credits for any copyrighted or open-source material.</li></ul></div>
+</div>
+<div class="alert"><b>Ask your adviser:</b> Georgia allows one or two devices. Your project uses five micro:bits and dioramas. Have your adviser confirm with Georgia FBLA that the micro:bits count as <b>visual aids/props</b>, not devices, before you finish building.</div>
+</section>
+
+<section class="section" id="gameplan"><h2>3. Our Game Plan: Beat the Deadline</h2>
+<p class="sub">About 37 days until January 19, but only about two weeks of school because of winter break. January 18 is a holiday, so <b>submit by Friday, January 15</b>. This plan saves the hardware work for school days and gives you things you can do at home with no micro:bits.</p>
+<div class="alert"><b>Our rule:</b> Finish the <b>must-haves</b> first. Only start a "nice to have" after every must-have works. A simple program that works every time scores better than a fancy one that crashes.</div>
+<div class="grid">
+<div class="card"><span class="tag">Must have</span><h3>Core program</h3><ul><li>3 beacons broadcast their habitat IDs</li><li>Passport: hint zone "?" and catch zone</li><li>AI recognizes 3 moves + "still"</li><li>Right move = catch; wrong move = "Not quite"</li><li>No double catches (array)</li><li>Menu pages with A and A+B</li><li>Data logger report on the laptop</li><li>Comments, README, demo video</li></ul></div>
+<div class="card"><span class="tag">Nice to have</span><h3>Only if time allows</h3><ul><li>Two-way visitor numbers from each beacon</li><li>Finish Line micro:bit with radio log</li><li>Decorated dioramas (plain LEGO is fine at first)</li><li>Stats page with total attempts</li></ul></div>
+<div class="card"><span class="tag" style="background:#fdecea;color:#b42318">Skip this year</span><h3>Not worth the time</h3><ul><li>Certificate web page (Web Serial)</li><li>QR codes to a phone</li><li>Thermal receipt printer</li><li>Bluetooth phone app</li><li>More than 4 AI actions</li></ul></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Week by week</h3>
+<p style="color:var(--muted);font-size:.9rem">Dates assume break runs about Dec 19 – Jan 4. Adjust to your school calendar.</p>
+<h4>Week 1 at school (Dec 14–18): hardware days</h4>
+<ul class="checklist" data-list="gp1">
+<li>Pick the 3 places, creatures, and moves. Fill in the habitat planner.</li>
+<li>Do CreateAI Part A: train the model with every team member's moves. <b>Save the .hex to Google Drive.</b></li>
+<li>Do the <b>risk check</b>: one V2 runs the ML model + radio + data logger together (Drills 1, 2, and 8).</li>
+<li>Do Drills 2–3 with real micro:bits. Record signal numbers in the calibration log.</li>
+<li>Save every MakeCode project to Google Drive (.hex) before break.</li>
+</ul>
+<h4>Winter break (optional, no micro:bits needed)</h4>
+<ul class="checklist" data-list="gp2">
+<li>Research real facts and finish the riddles in the fact log.</li>
+<li>Do Drills 4–7 in the MakeCode <b>simulator</b> (arrays, functions, zones, menu pages).</li>
+<li>Start the passport program in the simulator using the ML event menu to fake moves.</li>
+<li>Draft the README and the video script.</li>
+</ul>
+<h4>Week 2 back (about Jan 5–8): build and connect</h4>
+<ul class="checklist" data-list="gp3">
+<li>Finish the beacon program and flash all 3 beacons.</li>
+<li>Put the passport program on the V2 and test a full round.</li>
+<li>Add the data logger report (Drill 8). Check MY_DATA.HTM.</li>
+<li>Run every input validation test. Fix bugs.</li>
+<li>Add comments to every block group.</li>
+</ul>
+<h4>Week 3 (Jan 11–15): test, record, submit</h4>
+<ul class="checklist" data-list="gp4">
+<li>3 outside testers play with only the instruction card.</li>
+<li>Test all 6 orders. Freeze the code (only bug fixes after this).</li>
+<li>Record the demo video by <b>Wednesday, Jan 13</b>.</li>
+<li>Edit, upload as Unlisted, test signed out.</li>
+<li>Give the link to our adviser by <b>Friday, Jan 15</b>.</li>
+</ul></div>
+</section>
+
+<section class="section" id="rubric"><h2>4. Score Tracker: Earn All 110 Points</h2>
+<p class="sub">Each box is written at the "Exceeds Expectations" level. Check a box only when you can <b>show it in your program</b> and <b>explain it out loud</b>. The blue boxes show how Habitat Hunt earns each item.</p>
+<div class="scorebox"><div><div style="font-size:.85rem;color:#cdd6ea">Points we're ready to earn</div><span class="big" id="scoreTotal">0</span> <span style="color:#cdd6ea">/ 110</span></div><div class="parts" id="scoreParts"></div></div>
+
+<div class="card"><h3>Code Quality <span style="color:var(--muted);font-weight:normal">(20 points)</span></h3>
+<div class="rubgroup"><h4>Comments, naming, and formatting <em>10 pts</em></h4><div class="intro" style="margin:6px 0">Comment every function and event. Use clear names like <code>habitatID</code> and <code>visitorNumber</code>.</div><ul class="checklist" data-list="r_comm" data-pts="10" data-sec="Code Quality">
+<li>Every section of code has a comment explaining what it does.</li>
+<li>Comments are logical, useful, and complete, not just labels.</li>
+<li>Variables and functions have clear names (<code>visitorNumber</code>, not <code>x</code>).</li>
+<li>Code is neatly formatted and grouped.</li></ul></div>
+<div class="rubgroup"><h4>Modular, logical, readable <em>10 pts</em></h4><div class="intro" style="margin:6px 0">Use functions like <code>catchCreature</code>, <code>showPage</code>, and <code>logCatch</code> instead of repeated blocks.</div><ul class="checklist" data-list="r_mod" data-pts="10" data-sec="Code Quality">
+<li>Code is split into functions, each with one job.</li>
+<li>The code is both logical and readable.</li>
+<li>We can show one piece that proves advanced skill (a function, a loop through a list, the AI model, or two-way radio).</li></ul></div>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>User Experience <span style="color:var(--muted);font-weight:normal">(25 points)</span></h3>
+<div class="rubgroup"><h4>Intuitive interface and clear instructions <em>10 pts</em></h4><div class="intro" style="margin:6px 0">A laminated instruction card shows the buttons, the pages, and what "?" means.</div><ul class="checklist" data-list="r_ui" data-pts="10" data-sec="User Experience">
+<li>People can use it without help. We tested it on 3 people outside our team.</li>
+<li>Clear instructions are provided with the program (instruction card and help page).</li></ul></div>
+<div class="rubgroup"><h4>Easy navigation between pages <em>10 pts</em></h4><div class="intro" style="margin:6px 0">Passport menu: A cycles pages (Hunt, Passport, Stats, Challenge); A+B selects. Each page shows its own icon. The hot/cold hints are the intelligent feature.</div><ul class="checklist" data-list="r_nav" data-pts="10" data-sec="User Experience">
+<li>Help is available from every screen.</li>
+<li>No navigation errors or dead ends; every page has a way back.</li>
+<li>No spelling errors anywhere: screens, clue card, instruction card, certificate.</li>
+<li>Includes an intelligent feature, such as a hint system.</li></ul></div>
+<div class="rubgroup"><h4>User input is validated <em>5 pts</em></h4><div class="intro" style="margin:6px 0">Reject unknown habitat IDs, weak signals, duplicate catches, low-confidence AI readings, and the wrong move for that place.</div><ul class="checklist" data-list="r_val" data-pts="5" data-sec="User Experience">
+<li>The program checks input is the right <b>type</b> (a real habitat ID, a strong enough signal).</li>
+<li>The program checks input <b>makes sense</b> (the right move for this habitat, not already caught).</li>
+<li>Bad input shows a friendly message instead of crashing.</li></ul></div>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>Functionality <span style="color:var(--muted);font-weight:normal">(25 points)</span></h3>
+<div class="rubgroup"><h4>Addresses all parts of the prompt <em>10 pts</em></h4><div class="intro" style="margin:6px 0">Discover (riddles + hints), track (log + report), engage (visitor numbers + community challenge).</div><ul class="checklist" data-list="r_prompt" data-pts="10" data-sec="Functionality">
+<li>Users discover real local destinations.</li>
+<li>Users track their experiences (catches, order, visitor numbers).</li>
+<li>The program encourages users to engage with their real community.</li>
+<li>The experience is organized and interactive.</li>
+<li>The instructions explain how the program connects to the topic.</li></ul></div>
+<div class="rubgroup"><h4>Generates a presentable report <em>10 pts</em></h4><div class="intro" style="margin:6px 0">Data logger table and chart, plus the Finish Line certificate.</div><ul class="checklist" data-list="r_report" data-pts="10" data-sec="Functionality">
+<li>The program creates a report (passport certificate and catch log).</li>
+<li>The report is error-free and has all needed information.</li>
+<li>Users can customize or analyze it (sort or filter the data logger table, view the chart).</li></ul></div>
+<div class="rubgroup"><h4>Data storage <em>5 pts</em></h4><div class="intro" style="margin:6px 0">Arrays for catches; the data logger keeps records after power-off.</div><ul class="checklist" data-list="r_data" data-pts="5" data-sec="Functionality">
+<li>Variables have clear names, the right data type, and one job each.</li>
+<li>Arrays/lists are used where they fit (caught creatures, habitat list).</li>
+<li>We can explain where each piece of data is stored and why.</li></ul></div>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>Presentation Delivery <span style="color:var(--muted);font-weight:normal">(30 points)</span></h3>
+<div class="rubgroup"><h4>Organized and clearly stated <em>10 pts</em></h4><ul class="checklist" data-list="r_org" data-pts="10" data-sec="Delivery">
+<li>Our presentation follows a plan: topic, live demo, code walkthrough, report, wrap-up.</li>
+<li>It fits inside 7 minutes. We rehearsed with the timer at least 3 times.</li>
+<li>Every team member speaks.</li></ul></div>
+<div class="rubgroup"><h4>Confidence, body language, eye contact, voice <em>10 pts</em></h4><ul class="checklist" data-list="r_conf" data-pts="10" data-sec="Delivery">
+<li>Confidence</li><li>Poised body language</li><li>Eye contact with judges, not the screen</li><li>Voice loud and clear</li></ul></div>
+<div class="rubgroup"><h4>Answering questions <em>10 pts</em></h4><ul class="checklist" data-list="r_qa" data-pts="10" data-sec="Delivery">
+<li>We practiced a 3-minute Q&amp;A with someone playing the judge.</li>
+<li>We prepared answers about how the program fits the topic, how the code and AI work, and what we'd improve.</li>
+<li>Our answers are clear, accurate, and thoughtful.</li></ul></div>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>Presentation Protocols <span style="color:var(--muted);font-weight:normal">(10 points, easy to keep)</span></h3>
+<div class="rubgroup"><h4>Follow every rule <em>10 pts</em></h4><ul class="checklist" data-list="r_proto" data-pts="10" data-sec="Protocols">
+<li>We use only allowed devices (one or two, 17" or smaller). No projectors.</li>
+<li>Our presentation stays on the assigned topic.</li>
+<li>We don't talk with the judges during the 3-minute set-up.</li>
+<li>We leave nothing behind with the judges, not even the printed report.</li>
+<li>Links or QR codes are shown only; judges never click or scan them.</li>
+<li>Audio comes from our own device; no external speakers.</li>
+<li>Everything is charged, with fresh spare batteries. The program runs offline with no errors.</li>
+<li>We bring documentation: readme, source code, extensions used, and credits.</li>
+<li>Our outfits meet the FBLA dress code, and we arrive on time (5-point penalty each).</li></ul></div>
+</div>
+</section>
+
+<section class="section" id="plan"><h2>5. Team Plan</h2>
+<p class="sub">Plan first, code second. Judges want to hear how you planned, so these tables become part of your presentation.</p>
+<div class="card"><h3>Topic map: how we meet every part</h3>
+<table class="plain"><tr><th>Topic says…</th><th>Habitat Hunt does it with…</th></tr>
+<tr><td><b>Discover destinations</b></td><td>Riddles made from real local facts lead players to each place. Radio hot/cold hints guide the last steps.</td></tr>
+<tr><td><b>Track experiences</b></td><td>The passport logs every catch: order, creature, place, visitor number, and attempts. The report shows it all.</td></tr>
+<tr><td><b>Engage with community</b></td><td>Players learn facts about real places, habitats count visitors, and finishing unlocks a real local challenge.</td></tr>
+<tr><td><b>Organized &amp; interactive</b></td><td>A wearable passport with menu pages, AI-recognized moves, and a clear start-to-finish route.</td></tr></table>
+<label for="challenge">Our real community challenge (unlocked at the Finish Line)</label><input type="text" id="challenge" data-save="challenge" placeholder="e.g., Join the spring park cleanup on April 12">
+</div>
+<div class="card" style="margin-top:16px"><h3>Habitat planner</h3>
+<p>One row per habitat. Use <b>real places and real facts</b> from your own community. Keep moves very different from each other so the AI doesn't mix them up. Line 2 of the riddle should <b>hint</b> at the move, not name it.</p>
+<div class="tablewrap"><table class="tool" id="habTable" style="min-width:900px"><thead><tr><th style="width:36px">#</th><th style="width:130px">Real place</th><th style="width:110px">Creature</th><th style="width:120px">Catch move</th><th>Riddle line 1 (leads to the place)</th><th>Riddle line 2 (hints at the move)</th><th style="width:70px">Tested on classmates</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addHab">+ Add habitat</button><span class="result" id="habMsg" style="margin:0;padding:6px 10px"></span></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Team task board</h3>
+<p>Give every task an owner and a due date. The demo video is due January 19, so build the backup video and documentation before then.</p>
+<div class="tablewrap"><table class="tool" id="taskTable"><thead><tr><th style="width:36px">#</th><th>Task</th><th style="width:140px">Owner</th><th style="width:120px">Due</th><th style="width:60px">Done</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addTask">+ Add task</button><button class="secondary small" type="button" id="resetTasks">Use suggested tasks</button><span class="result" id="taskMsg" style="margin:0;padding:6px 10px"></span></div>
+</div>
+</section>
+
+<section class="section" id="research"><h2>6. Research: Real Local Facts</h2>
+<p class="sub">Your riddles must use real facts, and you'll be asked where they came from. Record the source for every fact you use.</p>
+<div class="grid">
+<div class="card"><h3>✔ Good sources</h3><ul><li>The place's own website (library, park, museum)</li><li>City or county websites (.gov)</li><li>Local historical society</li><li>Signs and plaques at the place (take a photo)</li></ul></div>
+<div class="card"><h3>✘ Avoid</h3><ul><li>AI chatbot answers as a source</li><li>Pages with no author or organization</li><li>Guessing a date or number</li></ul></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>Fact log</h3>
+<div class="tablewrap"><table class="tool" id="factTable" style="min-width:820px"><thead><tr><th style="width:36px">#</th><th style="width:140px">Place</th><th>Fact we'll use</th><th style="width:180px">Source (organization)</th><th style="width:190px">Web address</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addFact">+ Add fact</button></div>
+</div>
+</section>
+
+<section class="section" id="concepts"><h2>7. Coding Concepts You'll Use</h2>
+<p class="sub">Learn what each idea means, then find where it fits in your program. The judges will ask you to explain these, so use the correct words.</p>
+<div class="grid2">
+<div class="card concept"><h3>📦 Variables</h3><p>A labeled box that holds one piece of information that can change. Give each variable one job and a clear name.</p><div class="where"><b>In Habitat Hunt:</b> <code>currentHabitat</code> (which habitat is nearby), <code>attempts</code>, <code>page</code>, <code>visitorNumber</code>.</div></div>
+<div class="card concept"><h3>📚 Arrays (lists)</h3><p>One variable that holds many items in order. You can add to it, loop through it, and check whether something is already in it.</p><div class="where"><b>In Habitat Hunt:</b> a list of caught habitat IDs stops double catches. A list of creature names matches each ID to a creature.</div></div>
+<div class="card concept"><h3>🧩 Functions</h3><p>A named set of steps you can run again and again. Functions keep code short, organized, and easy to explain. This is "modular" code.</p><div class="where"><b>In Habitat Hunt:</b> <code>catchCreature</code>, <code>showPage</code>, <code>logCatch</code>.</div></div>
+<div class="card concept"><h3>⚡ Events</h3><p>Code that runs when something happens: a button is pressed, a radio message arrives, or the AI detects a move.</p><div class="where"><b>In Habitat Hunt:</b> "on button A pressed," "on radio received," and the ML "on action detected" blocks.</div></div>
+<div class="card concept"><h3>🔀 If / else (conditions)</h3><p>The program makes a decision: if something is true, do one thing; otherwise, do another.</p><div class="where"><b>In Habitat Hunt:</b> if the detected move matches this habitat's move, catch it; else show "Not quite" and add 1 to attempts.</div></div>
+<div class="card concept"><h3>📡 Radio and signal strength</h3><p>micro:bits on the same <b>radio group</b> can send numbers and text to each other. The <b>received signal strength</b> tells you roughly how close the sender is.</p><div class="where"><b>In Habitat Hunt:</b> beacons broadcast their habitat ID. Two signal thresholds make a "hint" zone and a "catch" zone.</div></div>
+<div class="card concept"><h3>🤖 Machine learning (AI)</h3><p>You train a model by recording examples of each move. The model then guesses which move is happening and how <b>confident</b> it is.</p><div class="where"><b>In Habitat Hunt:</b> CreateAI recognizes each catch move plus a "still" action. Accept a move only when confidence is high.</div></div>
+<div class="card concept"><h3>💾 Data logging</h3><p>Saving data so it's still there after the power turns off. The micro:bit V2 data logger saves rows in a table you can open on a laptop.</p><div class="where"><b>In Habitat Hunt:</b> one row per catch: order, creature, habitat, visitor #, attempts, time.</div></div>
+</div>
+<figure class="fig"><svg viewBox="0 0 760 270" role="img" aria-label="Signal strength zones: far away shows nothing, the hint zone shows a question mark, the catch zone reveals the creature">
+<g font-family="Arial" text-anchor="middle">
+<circle cx="190" cy="135" r="125" fill="#f3ecfb" stroke="#b892e3" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="190" cy="135" r="58" fill="#e6f6f4" stroke="#17a398" stroke-width="2.5"/>
+<rect x="168" y="118" width="44" height="34" rx="6" fill="#17a398"/><text x="190" y="140" fill="#fff" font-size="12" font-weight="bold">beacon</text>
+<text x="190" y="104" font-size="13" fill="#0f6f67" font-weight="bold">CATCH</text>
+<text x="190" y="32" font-size="13" fill="#6a34a8" font-weight="bold">HINT ZONE</text>
+<g><rect x="232" y="40" width="34" height="34" rx="5" fill="#8b4fc9"/><text x="249" y="64" fill="#fff" font-size="20" font-weight="bold">?</text></g>
+<g><rect x="200" y="160" width="34" height="34" rx="5" fill="#8b4fc9"/><text x="217" y="183" fill="#fff" font-size="16">🦊</text></g>
+<g><rect x="345" y="118" width="34" height="34" rx="5" fill="#9aa8bb"/></g><text x="362" y="172" font-size="12" fill="#475467">nothing</text>
+<g text-anchor="start" font-size="15" fill="#1d2939"><text x="430" y="70"><tspan font-weight="bold" fill="#475467">Far away:</tspan> weak signal → ignore it</text>
+<text x="430" y="130"><tspan font-weight="bold" fill="#6a34a8">Hint zone:</tspan> medium signal → show "?"</text>
+<text x="430" y="190"><tspan font-weight="bold" fill="#0f6f67">Catch zone:</tspan> strong signal → reveal</text>
+<text x="430" y="212">the creature and listen for the move</text></g>
+</g></svg><figcaption>Two signal-strength thresholds create the hot/cold hint system. Signal numbers are negative: closer to 0 means stronger. Thresholds change in every room, so recalibrate where you present.</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 190" role="img" aria-label="Passport menu: button A cycles through Hunt, Passport, Stats, and Challenge pages; A plus B selects">
+<defs><marker id="ar2" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#667085"/></marker></defs>
+<g font-family="Arial" text-anchor="middle">
+<g><rect x="20" y="30" width="140" height="90" rx="10" fill="#1e2a5a"/><text x="90" y="72" fill="#ffe2b8" font-size="26">🧭</text><text x="90" y="104" fill="#fff" font-size="15" font-weight="bold">Hunt</text>
+<rect x="210" y="30" width="140" height="90" rx="10" fill="#1e2a5a"/><text x="280" y="72" fill="#ffe2b8" font-size="26">📘</text><text x="280" y="104" fill="#fff" font-size="15" font-weight="bold">Passport</text>
+<rect x="400" y="30" width="140" height="90" rx="10" fill="#1e2a5a"/><text x="470" y="72" fill="#ffe2b8" font-size="26">📊</text><text x="470" y="104" fill="#fff" font-size="15" font-weight="bold">Stats</text>
+<rect x="590" y="30" width="140" height="90" rx="10" fill="#1e2a5a"/><text x="660" y="72" fill="#ffe2b8" font-size="26">🏆</text><text x="660" y="104" fill="#fff" font-size="15" font-weight="bold">Challenge</text></g>
+<g stroke="#667085" stroke-width="3" marker-end="url(#ar2)"><line x1="164" y1="75" x2="204" y2="75"/><line x1="354" y1="75" x2="394" y2="75"/><line x1="544" y1="75" x2="584" y2="75"/></g>
+<path d="M660 124 V150 H90 V128" fill="none" stroke="#667085" stroke-width="3" marker-end="url(#ar2)"/>
+<text x="375" y="172" font-size="15" fill="#1d2939"><tspan font-weight="bold">A</tspan> = next page (loops back to Hunt)   •   <tspan font-weight="bold">A+B</tspan> = select   •   each page shows its own icon</text>
+</g></svg><figcaption>A <code>page</code> variable plus button events is enough for a menu. Because the last page loops back to the first, there are no dead ends.</figcaption></figure>
+</section>
+
+<section class="section" id="tutorials"><h2>8. Tutorials: CreateAI and MakeCode</h2>
+<p class="sub">Step-by-step help so you spend your time building, not guessing. Open the tools here:</p>
+<div class="btnrow" style="margin-bottom:12px"><a href="https://createai.microbit.org/" target="_blank" rel="noopener"><button type="button" style="background:#8b4fc9">Open micro:bit CreateAI ↗</button></a><a href="https://makecode.microbit.org/" target="_blank" rel="noopener"><button type="button" class="navy">Open Microsoft MakeCode ↗</button></a></div>
+<div class="intro"><b>Fair-play rule:</b> FBLA says the project must be prepared by students, and advisers act as consultants. These tutorials teach how the tools work using <b>small practice programs</b> that are not Habitat Hunt. Your team designs and writes the competition program yourselves, using what you learn. List MakeCode, CreateAI, and every extension in your README.</div>
+
+<figure class="fig"><svg viewBox="0 0 760 120" role="img" aria-label="CreateAI workflow: connect, add actions, record, train, test, edit in MakeCode, download">
+<defs><marker id="ar3" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#667085"/></marker></defs>
+<g font-family="Arial" text-anchor="middle">
+<rect x="4" y="22" width="92" height="66" rx="10" fill="#1e2a5a"/><text x="50" y="52" fill="#fff" font-size="14" font-weight="bold">Connect</text><text x="50" y="72" fill="#ffe2b8" font-size="11">2 micro:bits</text>
+<rect x="112" y="22" width="92" height="66" rx="10" fill="#2459a6"/><text x="158" y="52" fill="#fff" font-size="14" font-weight="bold">Add</text><text x="158" y="70" fill="#fff" font-size="14" font-weight="bold">actions</text>
+<rect x="220" y="22" width="92" height="66" rx="10" fill="#17a398"/><text x="266" y="52" fill="#fff" font-size="14" font-weight="bold">Record</text><text x="266" y="72" fill="#eafffb" font-size="11">10+ each</text>
+<rect x="328" y="22" width="92" height="66" rx="10" fill="#8b4fc9"/><text x="374" y="60" fill="#fff" font-size="14" font-weight="bold">Train</text>
+<rect x="436" y="22" width="92" height="66" rx="10" fill="#e0447c"/><text x="482" y="52" fill="#fff" font-size="14" font-weight="bold">Test</text><text x="482" y="72" fill="#ffe7ef" font-size="11">certainty %</text>
+<rect x="544" y="22" width="100" height="66" rx="10" fill="#f49d2c"/><text x="594" y="52" fill="#172b4d" font-size="14" font-weight="bold">Edit in</text><text x="594" y="70" fill="#172b4d" font-size="14" font-weight="bold">MakeCode</text>
+<rect x="660" y="22" width="96" height="66" rx="10" fill="#16794b"/><text x="708" y="52" fill="#fff" font-size="14" font-weight="bold">Download</text><text x="708" y="72" fill="#e3f6ec" font-size="11">to the V2</text>
+<g stroke="#667085" stroke-width="2.5" marker-end="url(#ar3)"><line x1="97" y1="55" x2="109" y2="55"/><line x1="205" y1="55" x2="217" y2="55"/><line x1="313" y1="55" x2="325" y2="55"/><line x1="421" y1="55" x2="433" y2="55"/><line x1="529" y1="55" x2="541" y2="55"/><line x1="645" y1="55" x2="657" y2="55"/></g>
+<text x="380" y="112" font-size="13" fill="#475467">Not good enough when testing? Go back, record more samples, and train again.</text>
+</g></svg></figure>
+
+<div class="card"><span class="tag" style="background:#efe5fb;color:#6a34a8">Part A • CreateAI</span><h3>Train the AI model for your catch moves</h3>
+<p><b>You need:</b> a laptop with Chrome or Edge (not a phone), two micro:bits, a USB data cable, and a battery pack. The micro:bit you wear should be the <b>V2</b> passport.</p>
+<figure class="fig" style="margin:10px 0"><svg viewBox="0 0 760 150" role="img" aria-label="Radio link connection: wrist micro:bit sends movement data by radio to a second micro:bit plugged into the laptop by USB">
+<g font-family="Arial" text-anchor="middle">
+<rect x="30" y="40" width="120" height="70" rx="12" fill="#8b4fc9"/><text x="90" y="72" fill="#fff" font-size="14" font-weight="bold">Data collection</text><text x="90" y="92" fill="#f3e9ff" font-size="12">on wrist + battery</text>
+<path d="M156 75 H330" stroke="#8b4fc9" stroke-width="3" stroke-dasharray="8 6"/><text x="243" y="64" font-size="13" fill="#6a34a8">radio (movement data)</text>
+<rect x="336" y="40" width="120" height="70" rx="12" fill="#17a398"/><text x="396" y="72" fill="#fff" font-size="14" font-weight="bold">Radio link</text><text x="396" y="92" fill="#eafffb" font-size="12">plugged in by USB</text>
+<path d="M458 75 H560" stroke="#1d2939" stroke-width="4"/><text x="510" y="64" font-size="13" fill="#475467">USB</text>
+<rect x="566" y="30" width="150" height="90" rx="6" fill="#1e2a5a"/><rect x="552" y="120" width="178" height="12" rx="3" fill="#1e2a5a"/><text x="641" y="70" fill="#fff" font-size="14" font-weight="bold">Laptop</text><text x="641" y="92" fill="#ffe2b8" font-size="12">CreateAI in Chrome</text>
+</g></svg><figcaption>The radio link option works in a browser and doesn't need Bluetooth, which many schools turn off.</figcaption></figure>
+<ol>
+<li>Go to <a href="https://createai.microbit.org/" target="_blank" rel="noopener">createai.microbit.org</a> and select <b>New session</b> (or start a new project).</li>
+<li>When asked how to connect, choose the <b>radio link</b> option (two micro:bits). Follow the on-screen steps. CreateAI loads the right program onto each micro:bit for you.</li>
+<li>Strap the data collection micro:bit to your wrist the same way the passport will be worn.</li>
+<li><b>Add actions.</b> Name each one with a short, clear name: for example <i>flip</i>, <i>walk</i>, <i>scoop</i>, and <i>still</i>. These exact names become your MakeCode blocks. Keep it to 3–4 actions.</li>
+<li><b>Record samples.</b> Select an action, then press <b>Record</b> (or button B on the micro:bit). Each sample is <b>1 second</b>. Do the move during the countdown. Use the <b>⋯</b> menu to record 10 samples in a row.</li>
+<li>Record <b>at least 10 samples per action</b>, from <b>every team member</b>, at slow, normal, and fast speeds. For <i>still</i>, record standing, sitting, and arms at your side.</li>
+<li>Look at the graphs. If one sample looks very different from the others (you sneezed, you started late), delete it.</li>
+<li>Select <b>Train model</b>.</li>
+<li><b>Test it.</b> Do each move and watch the <b>estimated action</b> and its <b>certainty</b> (0–100). Have someone who didn't train it try too. Record results in the AI accuracy log.</li>
+<li>Adjust the <b>recognition point</b> slider. Below this certainty, the result is "unknown." A higher point means fewer wrong catches but more ignored moves. Start around 80 and adjust.</li>
+<li>If two moves get mixed up, make the moves more different, add more samples, and train again.</li>
+<li><b>Save the project</b> to a .hex file and upload it to your team's Google Drive. CreateAI keeps projects only in this browser. Clearing it or switching laptops loses your work.</li>
+<li>When the model works, select <b>Edit in MakeCode</b>. Your model comes with you, and your actions appear as blocks.</li></ol>
+<ul class="checklist" data-list="tutA">
+<li>Model trained with 3–4 actions, including "still."</li><li>10+ samples per action from every team member.</li><li>Each move tested 10 times by someone new and logged.</li><li>Recognition point chosen and written down.</li><li>CreateAI project saved as a .hex in Google Drive.</li></ul></div>
+
+<div class="card" style="margin-top:16px"><span class="tag gs">Part B • MakeCode basics</span><h3>Before the drills</h3><ul>
+<li><b>Simulator:</b> the micro:bit on the left runs your code instantly. Use it at home over break. Radio programs automatically show a second micro:bit.</li>
+<li><b>Download:</b> select <b>Download</b> to put the program on a micro:bit plugged in by USB. ML programs need a <b>V2</b>.</li>
+<li><b>Save your work:</b> select the <b>save (disk) icon</b> next to the project name to download a .hex file. Upload it to Google Drive. MakeCode keeps projects only in this browser.</li>
+<li><b>Comments:</b> right-click any block → <b>Add Comment</b>. Comment every event and function.</li>
+<li><b>See the text code:</b> switch from <b>Blocks</b> to <b>JavaScript</b> at the top. This helps you explain the code to judges.</li>
+<li><b>Extensions:</b> select <b>Extensions</b> (bottom of the block list) to add blocks like the data logger.</li></ul></div>
+
+<div class="card" style="margin-top:16px"><span class="tag gs">Part C • MakeCode skill drills</span><h3>Practice one skill at a time</h3>
+<p>Each drill is a short practice program. Do it, test it, check it off, and save it. Then use the skill in your own Habitat Hunt code. Open a drill to see its steps.</p>
+
+<details class="drill"><summary>Drill 1: Use your AI model's events</summary>
+<p><b>Goal:</b> Show a different icon for each trained move.</p><ol>
+<li>Open your model from CreateAI with <b>Edit in MakeCode</b>.</li>
+<li>Open the <b>Machine Learning</b> category. Drag out <b>on ML [action] start</b>.</li>
+<li>Choose one action from the dropdown. Inside it, put <b>show icon</b> (from <b>Basic</b>).</li>
+<li>Repeat for each action. For <i>still</i>, use <b>clear screen</b>.</li>
+<li>Test in the simulator: use the simulator's ML action menu to pretend each move happens.</li>
+<li>Select <b>Download</b> and put it on the V2. Do the real moves.</li></ol>
+<p><b>Also learn:</b> <b>is ML [action] detected</b> gives true/false, and <b>certainty (%) ML [action]</b> gives 0–100. You can use them inside an <b>if</b> block for an extra confidence check.</p>
+<p><b>Use it in Habitat Hunt:</b> which events should count as a catch attempt, and which should be ignored?</p></details>
+
+<details class="drill"><summary>Drill 2: Send and receive by radio</summary>
+<p><b>Goal:</b> Press A on one micro:bit and see a number on another.</p><ol>
+<li>New project. In <b>on start</b>, add <b>radio set group</b> (from <b>Radio</b>). Pick a number your team will use everywhere, like 42.</li>
+<li>Add <b>on button A pressed</b> → <b>radio send number</b> 7.</li>
+<li>Add <b>on radio received receivedNumber</b> → <b>show number</b> and drag the <b>receivedNumber</b> variable into it.</li>
+<li>Test in the simulator. A second micro:bit appears. Press A on one and watch the other.</li>
+<li>Download the same program to two real micro:bits and test.</li></ol>
+<p><b>Also learn:</b> <b>radio send string</b> and <b>on radio received receivedString</b> work for text. <b>radio send value "name" = number</b> sends a label and a number together.</p>
+<p><b>Use it in Habitat Hunt:</b> what number should each beacon send? How will the passport know which beacon it heard?</p></details>
+
+<details class="drill"><summary>Drill 3: Measure signal strength (real micro:bits only)</summary>
+<p><b>Goal:</b> See how signal strength changes with distance.</p><ol>
+<li>Sender program: <b>on start</b> → <b>radio set group</b> 42 and <b>radio set transmit power</b> (in Radio → <b>more</b>) to a low number like 1. <b>forever</b> → <b>radio send number</b> 1, then <b>pause</b> 200 ms.</li>
+<li>Receiver program: <b>radio set group</b> 42. In <b>on radio received receivedNumber</b>, add <b>show number</b> with <b>received packet [signal strength]</b> (Radio → <b>more</b>).</li>
+<li>Download each to a different real micro:bit. The simulator can't measure distance.</li>
+<li>Walk away slowly. Write the numbers at 0.5 m, 1 m, 2 m, and 3 m in the calibration log.</li>
+<li>Try it with the sender inside a LEGO diorama. Numbers change, so test again.</li></ol>
+<p><b>Remember:</b> the numbers are negative. <b>-50 is stronger (closer) than -80.</b></p>
+<p><b>Use it in Habitat Hunt:</b> which number should start the hint zone? Which should start the catch zone?</p></details>
+
+<details class="drill"><summary>Drill 4: Variables and if / else if / else</summary>
+<p><b>Goal:</b> Show "close," "medium," or "far" for a number.</p><ol>
+<li>In <b>Variables</b>, select <b>Make a Variable</b> and name it <b>reading</b>.</li>
+<li><b>on button A pressed</b> → <b>set reading to</b> <b>pick random</b> −100 to −40 (Math).</li>
+<li>Add an <b>if / else</b> block (Logic). Select the <b>+</b> to add an <b>else if</b>.</li>
+<li>If <b>reading &gt; −55</b> → show "C". Else if <b>reading &gt; −75</b> → show "M". Else → show "F".</li>
+<li>Test many times. Then add <b>show number reading</b> first so you can check that it chose correctly.</li></ol>
+<p><b>Why the order matters:</b> the strongest check goes first. If you check −75 first, close readings would never reach the −55 check.</p>
+<p><b>Use it in Habitat Hunt:</b> this is the same pattern as the hint zone and catch zone.</p></details>
+
+<details class="drill"><summary>Drill 5: Arrays (lists)</summary>
+<p><b>Goal:</b> Collect numbers without duplicates.</p><ol>
+<li>In <b>on start</b>, use <b>set list to array of</b> (Arrays). Select <b>−</b> until it is empty. Rename the variable <b>collected</b>.</li>
+<li><b>on button A pressed</b>: <b>set pick to pick random 1 to 3</b>.</li>
+<li>Add <b>if</b> <b>collected find index of pick</b> <b>= −1</b>. (−1 means "not in the list.")</li>
+<li>Inside the if: <b>collected add value pick to end</b>, then <b>show icon</b> yes.</li>
+<li>Else: <b>show icon</b> no (it's a duplicate).</li>
+<li><b>on button B pressed</b> → <b>show number length of array collected</b>.</li></ol>
+<p><b>Use it in Habitat Hunt:</b> this is the exact idea for stopping double catches. It's also data storage and input validation, two scored items.</p></details>
+
+<details class="drill"><summary>Drill 6: Make a function</summary>
+<p><b>Goal:</b> Turn repeated blocks into one named function.</p><ol>
+<li>Open <b>Advanced</b> → <b>Functions</b> → <b>Make a Function…</b>. Name it <b>celebrate</b>. Select <b>Done</b>.</li>
+<li>Inside it, put <b>show icon</b> heart, <b>play sound</b> (Music), and <b>pause</b> 500.</li>
+<li>Use <b>call celebrate</b> in both <b>on button A pressed</b> and <b>on button B pressed</b>.</li>
+<li>Try again with a <b>parameter</b>: in <b>Make a Function…</b>, add a number input called <b>times</b>, and use <b>repeat times</b> inside.</li>
+<li>Right-click the function and add a comment explaining its one job.</li></ol>
+<p><b>Use it in Habitat Hunt:</b> which steps happen every time a creature is caught? Those belong in one function.</p></details>
+
+<details class="drill"><summary>Drill 7: Menu pages with buttons</summary>
+<p><b>Goal:</b> Cycle through 4 pages with A and choose with A+B.</p><ol>
+<li>Make a variable <b>page</b>. In <b>on start</b>, set it to 0.</li>
+<li>Make a function <b>showPage</b>: if page = 0 show an arrow icon, else if 1 show a different icon, and so on for 4 pages.</li>
+<li><b>on button A pressed</b> → <b>change page by 1</b>. Then <b>if page &gt; 3</b> → <b>set page to 0</b>. Then <b>call showPage</b>.</li>
+<li><b>on button A+B pressed</b> → <b>show string</b> with the page's name, then <b>call showPage</b> again.</li>
+<li>Test: press A eight times. It should loop around with no dead end.</li></ol>
+<p><b>Use it in Habitat Hunt:</b> your 4 passport pages. Remember: help should be reachable from every page.</p></details>
+
+<details class="drill"><summary>Drill 8: Save data with the data logger (V2)</summary>
+<p><b>Goal:</b> Save rows of data you can open on the laptop.</p><ol>
+<li>Select <b>Extensions</b>, search <b>datalogger</b>, and add it.</li>
+<li>In <b>on start</b>, add <b>set columns</b> with names like <b>round</b> and <b>score</b>. Clear column names make a clear report.</li>
+<li><b>on button A pressed</b> → <b>log data</b> with column <b>round</b> = a counter variable and column <b>score</b> = pick random 1 to 10. Then show icon yes.</li>
+<li>Download to a real V2 and press A five times.</li>
+<li>Plug the micro:bit into the laptop. Open the <b>MICROBIT</b> drive and double-click <b>MY_DATA.HTM</b>. You'll see a table, a visual preview (chart), and a download option for a CSV file.</li>
+<li>Unplug, replug, and open it again. The data is still there.</li>
+<li>For testing, add <b>on button A+B pressed</b> → <b>delete log</b> so you can start fresh. Remove it before the competition.</li></ol>
+<p><b>Use it in Habitat Hunt:</b> one row per catch. What columns does the report need? (Hint: look at the sample report in the project guide.)</p></details>
+
+<details class="drill"><summary>Drill 9: The risk check (do this in Week 1)</summary>
+<p><b>Goal:</b> Prove one V2 can run the AI model, radio, and data logger together.</p><ol>
+<li>Open your model with <b>Edit in MakeCode</b>.</li>
+<li>Add <b>radio set group</b> and the <b>datalogger</b> extension.</li>
+<li>In one <b>on ML [action] start</b> event: <b>radio send number</b> 1 and <b>log data</b> one column.</li>
+<li>Download to the V2 passport. Do the move 20 times while a second micro:bit shows the radio numbers.</li>
+<li>Check: no lag, no frozen screen, no error number scrolling, and 20 rows in MY_DATA.HTM.</li></ol>
+<p><b>If it fails:</b> don't fight it. Move the data logging to the Finish Line micro:bit (it logs when it receives the passport's radio messages). The project guide already plans for this.</p></details>
+
+<div class="btnrow noprint"><button type="button" class="secondary small" id="openDrills">Open all drills</button><button type="button" class="secondary small" id="closeDrills">Close all</button></div>
+<h4>Drill checklist</h4>
+<ul class="checklist" data-list="drills">
+<li>Drill 1: AI model events</li><li>Drill 2: Radio send and receive</li><li>Drill 3: Signal strength (logged)</li><li>Drill 4: Variables and if / else if</li><li>Drill 5: Arrays without duplicates</li><li>Drill 6: Functions</li><li>Drill 7: Menu pages</li><li>Drill 8: Data logger</li><li>Drill 9: Risk check passed (or logging moved to Finish Line)</li></ul></div>
+
+<div class="card" style="margin-top:16px"><h3>Putting it together: your three programs</h3>
+<p>Plan each program on paper before coding. Write which drills it uses.</p>
+<table class="plain"><tr><th>Program</th><th>Its job</th><th>Skills from drills</th></tr>
+<tr><td><b>Beacon</b> (×3, same code, different ID)</td><td>Keep sending its habitat ID. Count visitors.</td><td>2, 3</td></tr>
+<tr><td><b>Passport</b> (V2 on wrist)</td><td>Find the nearby habitat, show hints, check moves, prevent duplicates, menu pages, log catches.</td><td>1, 2, 4, 5, 6, 7, 8</td></tr>
+<tr><td><b>Finish Line</b> (plugged into laptop)</td><td>Receive the passport's log and save it for the report.</td><td>2, 8</td></tr></table>
+<p><b>Debugging tips:</b> change one thing at a time. Use <b>show number</b> to see what a variable holds. If a number scrolls that you didn't code (like 020), that's an error code; search it on the micro:bit support site. Save a new .hex version each day (passport_v1, passport_v2…) so you can go back.</p></div>
+</section>
+
+<section class="section" id="build"><h2>9. Build Steps</h2>
+<p class="sub">Follow this order. Step 6 is a risk check. Do it early so you don't build everything and then find out it won't fit on one micro:bit.</p>
+<div class="card"><ul class="checklist" data-list="build">
+<li><b>Plan.</b> Pick 3 real places and a creature and catch move for each. Map every feature to a topic part and a rating-sheet line.</li>
+<li><b>Write the clue card.</b> Line 1 of each riddle leads to the place; line 2 hints at the move without naming it. Test on classmates.</li>
+<li><b>Train the model</b> (Tutorial Part A). In CreateAI, record each catch move plus a "still" action. Test and add data until it's reliable.</li>
+<li><b>Open in MakeCode.</b> Click "Edit in MakeCode" and test each ML event in the simulator first.</li>
+<li><b>Build the beacons.</b> Each broadcasts its habitat ID, counts visitors, and radios back the visitor number after a catch.</li>
+<li><b>Risk check</b> (Drill 9). On a V2 passport, confirm the ML model, radio, and data logger all run together without lag or memory errors.</li>
+<li><b>Build the passport.</b> Hint and catch zones, move checking, attempts, menu pages, and validation.</li>
+<li><b>Add the report.</b> Log each catch with the data logger. If the passport runs out of memory, log on the Finish Line micro:bit instead.</li>
+<li><b>Build the Finish Line.</b> A fourth micro:bit receives the passport's log by radio and sends it to the laptop by USB.</li>
+<li><b>Build dioramas.</b> LEGO first; leave an LED window and battery access. Recalibrate signal distances afterward.</li>
+<li><b>Document.</b> Readme, source code, list of extensions/libraries, and credits. Write it as you go.</li>
+<li><b>Record a backup video.</b> A full playthrough ending on the report, in case hardware fails during the presentation.</li>
+<li><b>Rehearse.</b> Full 7-minute run with the demo walk, using fresh batteries.</li>
+</ul></div>
+<div class="card" style="margin-top:16px"><h3>Code hints (figure out the code yourselves!)</h3>
+<table class="plain">
+<tr><th>Problem</th><th>Hint</th></tr>
+<tr><td>Radio</td><td>Use one unique radio group on every device. Lower the beacons' transmit power.</td></tr>
+<tr><td>How close am I?</td><td>Use the "received packet signal strength" block. Two thresholds make a hint zone and a catch zone.</td></tr>
+<tr><td>Which habitat?</td><td>Store the nearby habitat in a variable your ML event blocks can check. The habitat ID tells you which move is correct.</td></tr>
+<tr><td>Right move?</td><td>Compare the detected ML action to the correct move for the current habitat. Match = catch; different = "Not quite" and add 1 to attempts.</td></tr>
+<tr><td>No double catches</td><td>Keep caught IDs in an array. Check the array before adding.</td></tr>
+<tr><td>Two-way talk</td><td>After a catch, the passport radios the beacon. The beacon adds 1 and sends the new visitor number back.</td></tr>
+<tr><td>Logging</td><td>Look for the data logger extension (micro:bit V2). One row per catch, with clear column names.</td></tr>
+<tr><td>Pages</td><td>A <code>page</code> variable plus button events. Show a different icon for each page.</td></tr>
+<tr><td>Any order</td><td>Never assume a route. Test all six possible orders (see Test It).</td></tr></table></div>
+<div class="card" style="margin-top:16px"><h3>Getting results back to the player</h3>
+<table class="plain"><tr><th>Method</th><th>Effort</th><th>Notes</th></tr>
+<tr><td><b>Data logger on the laptop (build this)</b></td><td>Small</td><td>Plug in the micro:bit and open MY_DATA.HTM: table, chart, and CSV download, with no internet. Print a sample ahead of time.</td></tr>
+<tr><td>QR code to phone</td><td>Medium</td><td>Only if time allows. Judges can't scan, so show it and keep a screenshot.</td></tr>
+<tr><td>Certificate web page</td><td>Medium</td><td>Chrome Web Serial reads the Finish Line data. Needs HTML and JavaScript.</td></tr>
+<tr><td>Thermal receipt printer</td><td>Large</td><td>Impressive, but the most likely to fail live.</td></tr></table>
+<p><b>Leave alone:</b> texting/SMS, NFC (micro:bit has none), Bluetooth to a phone app, and anything cloud-based. None of it works without internet or extra devices.</p></div>
+</section>
+
+<section class="section" id="stuck"><h2>10. When Players Get Stuck</h2>
+<p class="sub">Some players won't solve a riddle. Some will do the wrong move, or the AI will misread a correct move. A player with no way forward is a "dead end," and dead ends cost navigation points. Plan how players keep going. A good hint system can also earn the <b>intelligent feature</b> needed for the top navigation score.</p>
+<figure class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="Hint ladder: after one miss show Not quite, after two misses show a move animation hint, after three misses show the move's name">
+<g font-family="Arial" text-anchor="middle">
+<rect x="20" y="130" width="160" height="56" rx="10" fill="#9aa8bb"/><text x="100" y="155" fill="#fff" font-size="15" font-weight="bold">Miss 1</text><text x="100" y="174" fill="#fff" font-size="13">"Not quite"</text>
+<rect x="200" y="96" width="160" height="90" rx="10" fill="#17a398"/><text x="280" y="124" fill="#fff" font-size="15" font-weight="bold">Miss 2</text><text x="280" y="146" fill="#eafffb" font-size="13">animation hint</text><text x="280" y="166" fill="#eafffb" font-size="13">(arrow flips)</text>
+<rect x="380" y="62" width="160" height="124" rx="10" fill="#8b4fc9"/><text x="460" y="92" fill="#fff" font-size="15" font-weight="bold">Miss 3</text><text x="460" y="114" fill="#f3e9ff" font-size="13">scroll the</text><text x="460" y="132" fill="#f3e9ff" font-size="13">move's name</text>
+<rect x="560" y="28" width="180" height="158" rx="10" fill="#f49d2c"/><text x="650" y="58" fill="#172b4d" font-size="15" font-weight="bold">Miss 4–5 (optional)</text><text x="650" y="82" fill="#172b4d" font-size="13">"Press B to catch</text><text x="650" y="100" fill="#172b4d" font-size="13">with help"</text><text x="650" y="128" fill="#172b4d" font-size="12">logged as "assisted"</text>
+<text x="380" y="20" font-size="14" fill="#475467">Each miss gives more help. Misses are logged, never punished.</text>
+</g></svg><figcaption>The hint ladder. Your <code>attempts</code> variable decides which hint to show. Reset it when the player moves to a new habitat.</figcaption></figure>
+
+<div class="card"><h3>Two different problems, two different messages</h3>
+<table class="plain"><tr><th>What happened</th><th>How the program can tell</th><th>What to show</th></tr>
+<tr><td><b>Player did the wrong move</b></td><td>The AI is sure (certainty above your recognition point), but it's the wrong action for this habitat.</td><td>"Not quite" → add 1 to attempts → hint ladder</td></tr>
+<tr><td><b>AI couldn't tell</b></td><td>Nothing is detected above the recognition point for a few seconds while the player is in the catch zone.</td><td>"Try a bigger move" → don't count an attempt</td></tr></table>
+<p>This is also a great answer for judges: the first is a <b>semantic</b> check (does it make sense here?), and the second handles unclear input instead of guessing.</p></div>
+
+<div class="grid2" style="margin-top:16px">
+<div class="card bell"><span class="tag">Do first • Effort: small–medium</span><h3>1. Hint ladder for wrong moves</h3><p>After 2 misses, show a small animation that hints at the move. After 3 misses, scroll the move's name. This is a hint system, which is the rubric's example of an intelligent feature.</p><p class="who">Skills: variables, if / else if (Drill 4), functions (Drill 6)</p></div>
+<div class="card bell"><span class="tag">Do first • Effort: small</span><h3>2. "Try a bigger move" message</h3><p>If the AI is unsure for a few seconds, show a friendly tip instead of "Not quite." Players stop blaming themselves for AI mistakes, and you show strong input validation.</p><p class="who">Skills: certainty, is ML detected (Drill 1)</p></div>
+<div class="card bell"><span class="tag">Do first • Effort: none</span><h3>3. "Stuck? Try another riddle first."</h3><p>Riddles can be solved in any order, so put this line on the instruction card. No code needed.</p><p class="who">Skills: writing a clear instruction card</p></div>
+<div class="card bell"><span class="tag">If time • Effort: small–medium</span><h3>4. Riddle hint button</h3><p>On the Hunt page, a button shows the next hint for an unsolved riddle: first the type of place (book or tree icon), then the place's first letter. Log how many hints were used. That gives the report more to analyze.</p><p class="who">Skills: menu pages (Drill 7), arrays (Drill 5), data logger (Drill 8)</p></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Smaller extras</h3><ul>
+<li><b>Move guide on the instruction card:</b> small drawings of each move under a fold. Paper only, but a cheap backup.</li>
+<li><b>Assisted catch</b> after 4–5 misses: "Press B to catch with help," logged as "assisted." Nobody is ever stuck. Be ready to explain it honestly to judges.</li>
+<li><b>Faster blinking "?"</b> as the player gets closer. Reuses your signal-strength code.</li>
+<li><b>Real skip option</b> where the certificate shows "skipped." Only if everything else is done.</li></ul></div>
+<div class="card"><h3>Leave these alone</h3><ul>
+<li>Lockouts, losing lives, or time limits that end the game. They create dead ends.</li>
+<li>Lowering the AI recognition point after misses. It causes wrong catches and is hard to explain.</li>
+<li>Adding more AI actions to catch "almost right" moves. More than 3–4 actions makes the model less reliable.</li></ul></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h3>Our team's choices</h3>
+<p>Your team decides which options to build. Check the ones you finish.</p>
+<ul class="checklist" data-list="stuck">
+<li>Hint ladder: animation after 2 misses, move name after 3.</li>
+<li>"Try a bigger move" when the AI is unsure (doesn't count as an attempt).</li>
+<li>"Stuck? Try another riddle first." is on the instruction card.</li>
+<li>Attempts reset when the player reaches a new habitat.</li>
+<li>Riddle hint button, with hints used logged in the report.</li>
+<li>Tested: a player who gets every move wrong can still finish.</li></ul>
+<label for="stuckNotes">Our plan and notes</label><textarea id="stuckNotes" data-save="stuckNotes" placeholder="We decided to... because..."></textarea>
+<div class="intro" style="margin-top:12px;margin-bottom:0"><b>Presentation tip:</b> Solve the one live riddle with the correct move. Then do one wrong move on purpose to show the hint ladder. In about 20 seconds you show validation, the intelligent feature, and user experience.</div></div>
+</section>
+
+<section class="section" id="ai"><h2>11. AI Training and Signal Calibration</h2>
+<p class="sub">The AI and the radio distances are the two parts most likely to fail in front of judges. Measure them, write it down, and show this data in your presentation.</p>
+<div class="grid2">
+<div class="card"><h3>Training tips</h3><ul>
+<li>Use <b>3–4 actions</b> total, including "still." More actions get confused.</li>
+<li>Record each move at <b>several speeds</b> and from <b>several people</b>.</li>
+<li>Train with faster moves too. People move differently when they're nervous.</li>
+<li>If the model confuses two moves, make the moves more different.</li></ul></div>
+<div class="card"><h3>Avoid unfair misses</h3><ul>
+<li>Accept a move only above a <b>high confidence level</b>.</li>
+<li><b>Ignore</b> low-confidence readings. Don't count them as misses.</li>
+<li>"Still" must <b>never</b> count as an attempt, or standing still logs misses.</li>
+<li>Log attempts, but never punish the player for them.</li></ul></div>
+</div>
+<div class="card" style="margin-top:16px"><h3>AI accuracy log</h3>
+<p>After training, test each move 10 times with a person who didn't help train it. Record how many times it was recognized correctly. Aim for <b>9 out of 10</b> or better.</p>
+<div class="tablewrap"><table class="tool" id="aiTable"><thead><tr><th style="width:36px">#</th><th>Action (move)</th><th style="width:120px">Samples recorded</th><th style="width:140px">People recorded</th><th style="width:130px">Correct out of 10</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addAI">+ Add action</button></div><div class="result" id="aiMsg"></div></div>
+<div class="card" style="margin-top:16px"><h3>Signal calibration log</h3>
+<p>Signal strength changes in every room and inside dioramas. Record your thresholds each time you test in a new place, especially the presentation room.</p>
+<div class="tablewrap"><table class="tool" id="sigTable"><thead><tr><th style="width:36px">#</th><th>Where we tested</th><th style="width:140px">Hint threshold</th><th style="width:140px">Catch threshold</th><th style="width:70px">Works</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addSig">+ Add test</button></div></div>
+</section>
+
+<section class="section" id="test"><h2>12. Test It Like a Judge</h2>
+<p class="sub">"Runs standalone with no programming errors" is a rule. Try to break your own program before the judges do.</p>
+<div class="card"><h3>Input validation tests</h3>
+<p>For each bad situation, write what your program should do, then test it. This is how you earn the full 5 validation points and answer the judges' "what if" questions.</p>
+<div class="tablewrap"><table class="tool" id="valTable"><thead><tr><th style="width:36px">#</th><th>Bad input or situation</th><th>What the program should do</th><th style="width:70px">Passes</th><th style="width:44px"></th></tr></thead><tbody></tbody></table></div>
+<div class="btnrow"><button class="secondary small" type="button" id="addVal">+ Add test</button><span class="result" id="valMsg" style="margin:0;padding:6px 10px"></span></div></div>
+<div class="card" style="margin-top:16px"><h3>Every possible order</h3>
+<p>Players can solve riddles in any order. These are built from your habitat planner. Play each order all the way to the Finish Line and check it off.</p>
+<div id="orders"></div><div class="result" id="orderMsg"></div></div>
+<div class="card" style="margin-top:16px"><h3>Full test checklist</h3><ul class="checklist" data-list="testing">
+<li>Three people outside our team played a full round with only the instruction card.</li>
+<li>Every menu page can be reached, and every page has a way back.</li>
+<li>Every word on every screen, card, and certificate has been spell-checked.</li>
+<li>The report shows correct data after every test round.</li>
+<li>The data logger still has the data after unplugging and replugging the passport.</li>
+<li>The program ran for 15 minutes without freezing or lagging.</li>
+<li>Everything works with Wi-Fi turned off on the laptop.</li>
+<li>We tested with fresh batteries and with tired batteries.</li>
+<li>Signal thresholds work in the room where we'll present (or a similar room).</li>
+</ul></div>
+</section>
+
+<section class="section" id="docs"><h2>13. Documentation</h2>
+<p class="sub">Required: a readme file, source code, templates/libraries used, and credits for copyrighted or open-source material. Fill this in as you build, then copy the text into a file named README.txt.</p>
+<div class="card">
+<div class="grid2">
+<div><label for="dName">Program name</label><input type="text" id="dName" data-save="dName" placeholder="Habitat Hunt: AI Wristband Adventure Passport"></div>
+<div><label for="dSchool">School and chapter</label><input type="text" id="dSchool" data-save="dSchool" placeholder="Creekside Christian Academy FBLA"></div>
+</div>
+<label for="dWhat">What it does (2–3 sentences)</label><textarea id="dWhat" data-save="dWhat"></textarea>
+<label for="dHow">How to set it up and run it (steps)</label><textarea id="dHow" data-save="dHow" placeholder="1. Put fresh batteries in all micro:bits.&#10;2. Place the habitats...&#10;3. Plug the Finish Line micro:bit into the laptop..."></textarea>
+<label for="dHw">Hardware and software</label><textarea id="dHw" data-save="dHw" placeholder="5 BBC micro:bits (passport is V2), battery packs, wrist strap, LEGO dioramas, laptop with Chrome. Microsoft MakeCode, micro:bit CreateAI."></textarea>
+<label for="dFiles">Files included</label><textarea id="dFiles" data-save="dFiles" placeholder="passport.hex – wrist passport code&#10;beacon.hex – habitat beacon code&#10;finishline.hex – Finish Line code"></textarea>
+<label for="dExt">Extensions and libraries used</label><textarea id="dExt" data-save="dExt" placeholder="micro:bit data logger extension; radio; CreateAI ML extension"></textarea>
+<label for="dCredits">Credits (images, icons, outside material, people who tested it)</label><textarea id="dCredits" data-save="dCredits"></textarea>
+<div class="btnrow"><button type="button" id="buildReadme">Build README text</button><button type="button" class="secondary" id="copyReadme">Copy</button></div>
+<textarea id="readmeOut" rows="14" readonly style="margin-top:10px;font-family:monospace;font-size:.88rem"></textarea>
+<ul class="checklist" data-list="docs">
+<li>README.txt saved on the laptop and printed.</li>
+<li>Every .hex file and the MakeCode project links saved in one folder.</li>
+<li>Code is commented before we export the final versions.</li>
+<li>Printed sample report and clue card ready to show (and take back).</li></ul></div>
+</section>
+
+<section class="section" id="video"><h2>14. Demonstration Video (Due January 19)</h2>
+<p class="sub">This is the first round. Treat it like your presentation. Aim for 6:30; judges stop at 7:00. Every team member should appear or speak.</p>
+<div class="card"><h3>Video script planner</h3>
+<div class="outline-row"><div class="time">0:00–0:45</div><b>Team and topic</b> — Who you are, the topic, and the big idea of Habitat Hunt.<textarea data-save="v_intro"></textarea></div>
+<div class="outline-row"><div class="time">0:45–3:00</div><b>Live demo</b> — Play one full round: hint, reveal, catch, wrong move, visitor number, Finish Line certificate.<textarea data-save="v_demo"></textarea></div>
+<div class="outline-row"><div class="time">3:00–4:45</div><b>Code walkthrough</b> — Show your functions, arrays, radio, and validation on screen. Point to comments and names.<textarea data-save="v_code"></textarea></div>
+<div class="outline-row"><div class="time">4:45–5:45</div><b>User experience and report</b> — Instruction card, menu pages, hint system, and the data logger table and chart.<textarea data-save="v_ux"></textarea></div>
+<div class="outline-row"><div class="time">5:45–6:30</div><b>Development and wrap-up</b> — How you planned and trained the AI, your test results, and how a real community could use it.<textarea data-save="v_close"></textarea></div></div>
+<div class="card" style="margin-top:14px"><h3>Record and submit</h3><ol>
+<li>Film the hardware with a phone on a tripod. Record the laptop screen for the code and report (Windows: Snipping Tool video mode; Mac: <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>5</kbd>).</li>
+<li>Combine the clips in script order in a video editor (YouCut, Canva, or Google Vids).</li>
+<li>Upload to YouTube as <b>Unlisted</b>, not Private. Test the link signed out.</li>
+<li>Give the link to your adviser by <b>Friday, January 15</b> (January 18 is a holiday; the deadline is January 19).</li>
+<li>Keep the video file on the presentation laptop as your hardware-failure backup.</li></ol>
+<ul class="checklist" data-list="video">
+<li>Video is 7:00 or shorter.</li><li>It shows a full round working, including a wrong move and the report.</li><li>It shows and explains the code.</li><li>It covers development, usability, and functionality.</li><li>Every member appears or speaks.</li><li>Uploaded as Unlisted, tested signed out, and given to our adviser.</li></ul></div>
+</section>
+
+<section class="section" id="present"><h2>15. Presentation Prep</h2>
+<p class="sub">No internet and no power at the table. Practice exactly as you'll present: same devices, same batteries, same set-up.</p>
+<div class="grid2">
+<div class="card"><h3>Practice timer</h3>
+<div class="timerbox" id="timerBox"><div class="phases" id="phaseTags"><span>Set-up 3:00</span><span>Presentation 7:00</span><span>Q&amp;A 3:00</span></div><div class="phase" id="phaseName">Set-up</div><div class="clock" id="clock">3:00</div><div class="msg" id="timerMsg"></div></div>
+<div class="btnrow"><button type="button" id="tStart">Start</button><button class="secondary" type="button" id="tNext">Next part</button><button class="secondary" type="button" id="tReset">Reset</button></div>
+<label style="font-weight:normal;display:flex;gap:8px;align-items:center"><input type="checkbox" id="tAuto" checked style="width:18px;height:18px"> Move to the next part automatically</label></div>
+<div class="card"><h3>Practice judge questions</h3><p>Answer out loud in about 30 seconds. Take turns so every member practices.</p>
+<div class="qcard" id="qCard">Tap "New question" to start.</div>
+<div class="btnrow"><button type="button" id="qNext">New question</button></div></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>Presentation order (7 minutes)</h3><ol>
+<li><b>Topic and big idea</b> (about 45 seconds)</li>
+<li><b>Live demo:</b> solve at most one riddle live, then the Finish Line (about 2.5 minutes)</li>
+<li><b>Code walkthrough:</b> functions, arrays, validation (about 1.5 minutes)</li>
+<li><b>Report and user experience</b> (about 1 minute)</li>
+<li><b>Wrap-up:</b> how a real community could use it, like a kiosk at the library (about 45 seconds)</li></ol>
+<p><b>Strong ending:</b> Walk to the Finish Line. The passport transmits, and the laptop shows the certificate. Hold up the printed sample report, then take it back with you.</p></div>
+<div class="card"><h3>Pack list</h3><ul class="checklist" data-list="pack">
+<li>All micro:bits, battery packs, and fresh spare AAA batteries for every device.</li>
+<li>Laptop fully charged, with MakeCode project files and the backup video saved offline.</li>
+<li>USB cable for the Finish Line micro:bit.</li>
+<li>Dioramas, wrist strap, laminated clue card and instruction card.</li>
+<li>Printed README, sample report, and planning materials (to show, then take back).</li>
+<li>Practiced a 3-minute set-up with no adult help.</li>
+<li>Conference nametags and FBLA dress code outfits.</li></ul></div>
+</div>
+</section>
+
+<section class="section" id="quiz"><h2>16. Check Yourself</h2><p class="sub">Choose the best answer for each question, then check your score.</p><div class="card" id="quizBox"></div></section>
+
+<section class="section" id="glossary"><h2>17. Key Terms</h2><p class="sub">Use these words correctly when you explain your code.</p>
+<input id="glossarySearch" type="text" placeholder="Search a term, like array or function..." aria-label="Search key terms">
+<div class="glossary" id="glossaryList" style="margin-top:14px">
+<div class="term"><b>Algorithm</b><p>A step-by-step set of instructions to solve a problem.</p></div>
+<div class="term"><b>Array / list</b><p>One variable that holds many items in order.</p></div>
+<div class="term"><b>Boolean</b><p>A data type that is only true or false.</p></div>
+<div class="term"><b>Bug</b><p>A mistake in code that makes it act wrong.</p></div>
+<div class="term"><b>Comment</b><p>A note in the code for humans. The computer ignores it.</p></div>
+<div class="term"><b>Condition</b><p>A true/false test, like "is the signal strong enough?"</p></div>
+<div class="term"><b>Confidence</b><p>How sure an AI model is about its guess, often shown as a percent.</p></div>
+<div class="term"><b>CSV</b><p>A simple file of data in rows and columns, separated by commas. Opens in a spreadsheet.</p></div>
+<div class="term"><b>Data logger</b><p>A tool that saves rows of data so they're kept after power-off.</p></div>
+<div class="term"><b>Data type</b><p>The kind of data a variable holds: number, text (string), or true/false (boolean).</p></div>
+<div class="term"><b>Debugging</b><p>Finding and fixing bugs.</p></div>
+<div class="term"><b>Edge case</b><p>An unusual situation at the limits, like catching the same creature twice.</p></div>
+<div class="term"><b>Event</b><p>Something that happens (a button press, a radio message) that makes code run.</p></div>
+<div class="term"><b>Extension</b><p>An add-on that gives MakeCode new blocks, like the data logger.</p></div>
+<div class="term"><b>Function</b><p>A named group of steps you can run whenever you need it.</p></div>
+<div class="term"><b>.hex file</b><p>The file you download from MakeCode and copy onto a micro:bit.</p></div>
+<div class="term"><b>Index</b><p>The position of an item in an array. The first item is index 0.</p></div>
+<div class="term"><b>Input validation</b><p>Checking that input is the right type and makes sense before using it.</p></div>
+<div class="term"><b>Loop</b><p>Code that repeats, such as checking every item in a list.</p></div>
+<div class="term"><b>Machine learning (ML)</b><p>Training a computer with examples so it can recognize patterns, like moves.</p></div>
+<div class="term"><b>Model</b><p>What you get after training: the part that makes guesses.</p></div>
+<div class="term"><b>Modular code</b><p>Code split into small parts (functions), each with one job.</p></div>
+<div class="term"><b>Radio group</b><p>A channel number. Only micro:bits in the same group hear each other.</p></div>
+<div class="term"><b>README</b><p>A document that explains what a program does and how to run it.</p></div>
+<div class="term"><b>Signal strength</b><p>How strong a received radio message is. Stronger usually means closer.</p></div>
+<div class="term"><b>Simulator</b><p>The on-screen micro:bit in MakeCode for testing without hardware.</p></div>
+<div class="term"><b>Source code</b><p>The code your team wrote, in a form people can read.</p></div>
+<div class="term"><b>Standalone</b><p>Runs by itself, with no internet and no extra help.</p></div>
+<div class="term"><b>String</b><p>A data type for text, like a creature's name.</p></div>
+<div class="term"><b>Threshold</b><p>A cut-off number that triggers a decision, like "signal stronger than -60."</p></div>
+<div class="term"><b>User interface (UI)</b><p>What the user sees and touches: screens, buttons, icons.</p></div>
+<div class="term"><b>Variable</b><p>A named box that stores one piece of information that can change.</p></div>
+</div></section>
+
+<section class="section" id="backup"><h2>18. Save, Back Up, and Resources</h2>
+<div class="card"><h3>Back up our work</h3><p>Your notebook lives only in this browser. Download a backup every week and save it to Google Drive. Use <b>Restore</b> to load it on another computer.</p>
+<div class="btnrow noprint"><button type="button" id="exportBtn">Download backup</button><label style="margin:0"><span style="display:inline-block;background:#e6f6f4;color:#0f6f67;padding:10px 14px;border-radius:9px;font-weight:bold;cursor:pointer">Restore from backup file</span><input type="file" id="importFile" accept=".json,application/json" style="display:none"></label><button class="danger" type="button" id="resetAll">Erase everything on this device</button></div>
+<div class="result" id="backupMsg" style="display:none"></div>
+<h3 style="margin-top:18px">Helpful links</h3><ul>
+<li><a href="https://makecode.microbit.org/" target="_blank" rel="noopener">Microsoft MakeCode for micro:bit</a></li>
+<li><a href="https://createai.microbit.org/" target="_blank" rel="noopener">micro:bit CreateAI</a></li>
+<li><a href="https://microbit.org/projects/" target="_blank" rel="noopener">micro:bit projects and guides</a></li>
+<li><a href="https://georgiafbla.org/ce-topics/" target="_blank" rel="noopener">Georgia FBLA 2026–2027 competitive event topics</a></li>
+<li><a href="https://www.fbla.org/middle-school/competitive-events/" target="_blank" rel="noopener">FBLA middle school competitive events</a></li></ul></div>
+</section>
+</main>
+<footer><b>Coding Lab</b><br>Plan it. Code it. Test it. Explain it.</footer>
+<script>
+const PREFIX='ccl_';
+const store={get(k,d){try{const v=localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(PREFIX+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+
+(function(){const now=new Date();now.setHours(0,0,0,0);const d=[['Demo video due',new Date(2027,0,19)],['State Leadership Conference',new Date(2027,1,22)]];
+$('countdown').innerHTML=d.map(([n,t])=>{const days=Math.round((t-now)/864e5);return `<div>${n}: <b>${days>0?days+' days':days===0?'Today':'Done'}</b></div>`}).join('')})();
+
+
+document.getElementById('openDrills').onclick=()=>document.querySelectorAll('details.drill').forEach(d=>d.open=true);
+document.getElementById('closeDrills').onclick=()=>document.querySelectorAll('details.drill').forEach(d=>d.open=false);
+window.addEventListener('beforeprint',()=>document.querySelectorAll('details.drill').forEach(d=>d.open=true));
+/* checklists */
+const scoreLists=[];
+function makeChecklist(ul){
+ const key='cl_'+ul.dataset.list,saved=store.get(key,{}),items=[...ul.children];
+ const prog=document.createElement('div');prog.className='progress';prog.innerHTML='<div class="bar"><span></span></div><small></small>';ul.before(prog);
+ items.forEach((li,i)=>{const html=li.innerHTML;li.innerHTML='';const lab=document.createElement('label'),cb=document.createElement('input'),sp=document.createElement('span');cb.type='checkbox';cb.checked=!!saved[i];sp.innerHTML=html;lab.append(cb,sp);li.append(lab);li.classList.toggle('done',cb.checked);
+  cb.addEventListener('change',()=>{saved[i]=cb.checked;li.classList.toggle('done',cb.checked);store.set(key,saved);upd();updScore()})});
+ const count=()=>items.filter(li=>li.querySelector('input').checked).length;
+ function upd(){const n=count(),pts=+ul.dataset.pts||0;prog.querySelector('span').style.width=(n/items.length*100)+'%';prog.querySelector('small').textContent=pts?`${n} of ${items.length} • ~${Math.round(pts*n/items.length)} of ${pts} pts`:`${n} of ${items.length} done${n===items.length?' ✔':''}`}
+ if(ul.dataset.pts)scoreLists.push({sec:ul.dataset.sec,pts:+ul.dataset.pts,total:items.length,count});
+ upd();
+}
+document.querySelectorAll('ul.checklist').forEach(makeChecklist);
+function updScore(){let t=0;const by={};scoreLists.forEach(s=>{const v=s.pts*s.count()/s.total;t+=v;by[s.sec]=(by[s.sec]||0)+v});
+ const max={'Code Quality':20,'User Experience':25,'Functionality':25,'Delivery':30,'Protocols':10};$('scoreTotal').textContent=Math.round(t);
+ $('scoreParts').innerHTML=Object.keys(max).map(k=>`<span>${k}: ${Math.round(by[k]||0)}/${max[k]}</span>`).join('')}
+updScore();
+
+document.querySelectorAll('[data-save]').forEach(el=>{el.value=store.get('f_'+el.dataset.save,'');el.addEventListener('input',()=>store.set('f_'+el.dataset.save,el.value))});
+
+/* row tables */
+function rowTable(tableId,key,cols,blank,onChange,defaults){
+ let rows=store.get(key,null);if(rows===null)rows=defaults?JSON.parse(JSON.stringify(defaults)):[];const tb=document.querySelector('#'+tableId+' tbody');
+ function save(){store.set(key,rows);onChange&&onChange(rows)}
+ function render(){tb.innerHTML='';rows.forEach((r,i)=>{const tr=document.createElement('tr');
+  tr.innerHTML=cols.map(c=>{if(c.type==='num')return `<td class="c"><b>${i+1}</b></td>`;
+   if(c.type==='select')return `<td><select aria-label="${c.label}" data-k="${c.k}">${c.opts.map(o=>`<option${r[c.k]===o?' selected':''}>${o}</option>`).join('')}</select></td>`;
+   if(c.type==='check')return `<td class="c"><input type="checkbox" aria-label="${c.label}" data-k="${c.k}" style="width:20px;height:20px;accent-color:#16794b"${r[c.k]?' checked':''}></td>`;
+   const t=c.type==='number'?'number':c.type==='date'?'date':'text';
+   return `<td><input type="${t}" aria-label="${c.label}" data-k="${c.k}" value="${esc(r[c.k])}" placeholder="${esc(c.ph||'')}"${t==='number'?' min="0" max="'+(c.max||9999)+'" style="width:100%;padding:7px;border:1px solid #bac8d9;border-radius:8px"':''}${t==='date'?' style="padding:7px"':''}></td>`}).join('')+`<td class="c"><button type="button" class="danger small" aria-label="Delete row ${i+1}">✕</button></td>`;
+  tr.querySelectorAll('[data-k]').forEach(el=>el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input',()=>{r[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save()}));
+  tr.querySelector('button').onclick=()=>{rows.splice(i,1);save();render()};tb.append(tr)});onChange&&onChange(rows)}
+ render();
+ return {add(){rows.push(Object.assign({},blank));save();render();const f=tb.lastElementChild&&tb.lastElementChild.querySelector('input');if(f)f.focus()},rows:()=>rows,reset(){rows=JSON.parse(JSON.stringify(defaults||[]));save();render()}};
+}
+
+/* habitats */
+const habDefault=[
+ {place:'Public Library',creature:'Bookworm',move:'Wrist flip',r1:'Founded in [year], I lend more than books.',r2:'Wake my resident the way a reader moves through a story.',tested:false},
+ {place:'City Park',creature:'Trail Fox',move:'Walking in place',r1:'Trails, a pond, and shade for Saturday picnics.',r2:'My resident only appears to those who keep moving.',tested:false},
+ {place:'History Museum',creature:'Relic Owl',move:'Scooping (digging)',r1:'I keep the town\'s past behind glass.',r2:'My resident hides beneath. Unearth it.',tested:false}];
+const habs=rowTable('habTable','habitats',[{type:'num'},{k:'place',label:'Place',ph:'Real place'},{k:'creature',label:'Creature',ph:'Creature'},{k:'move',label:'Catch move',ph:'Move'},{k:'r1',label:'Riddle line 1',ph:'Leads to the place'},{k:'r2',label:'Riddle line 2',ph:'Hints at the move'},{type:'check',k:'tested',label:'Tested'}],{place:'',creature:'',move:'',r1:'',r2:'',tested:false},rows=>{
+ const m=$('habMsg');const moves=rows.map(r=>r.move.trim().toLowerCase()).filter(Boolean);const dup=moves.length!==new Set(moves).size;const ph=rows.some(r=>/\[.*\]/.test(r.r1+r.r2));
+ m.className='result'+(dup||ph||rows.length>4?' warn':'');
+ m.textContent=dup?'Two habitats use the same move. Each move must be different.':rows.length>4?'More than 4 habitats means more AI actions. 3–4 actions are most reliable.':ph?'Replace the [brackets] with real local facts.':`${rows.filter(r=>r.tested).length} of ${rows.length} riddles tested on classmates.`;
+ renderOrders(rows)},habDefault);
+$('addHab').onclick=()=>habs.add();
+
+/* tasks */
+const taskDefault=['Pick 3 real places, creatures, and moves','Research real facts and log sources','Write and test the clue card','Train the CreateAI model','Build and test the beacons','Risk check: ML + radio + logger on one V2','Build the passport (zones, catch, menu, validation)','Add the data logger report','Build the Finish Line','Build the dioramas and recalibrate','Write the README and comment all code','Record the demo video (by Jan 13) and submit (by Jan 15)','Record the backup playthrough video','Rehearse the 7-minute presentation 3 times'].map(t=>({task:t,owner:'',due:'',done:false}));
+const tasks=rowTable('taskTable','tasks',[{type:'num'},{k:'task',label:'Task',ph:'Task'},{k:'owner',label:'Owner',ph:'Name'},{type:'date',k:'due',label:'Due date'},{type:'check',k:'done',label:'Done'}],{task:'',owner:'',due:'',done:false},rows=>{
+ const today=new Date().toISOString().slice(0,10),late=rows.filter(r=>!r.done&&r.due&&r.due<today).length,noOwner=rows.filter(r=>!r.done&&!r.owner.trim()).length,d=rows.filter(r=>r.done).length,m=$('taskMsg');
+ m.className='result'+(late?' bad':noOwner?' warn':'');m.textContent=`${d} of ${rows.length} done`+(late?` • ${late} overdue`:'')+(noOwner?` • ${noOwner} need an owner`:'')},taskDefault);
+$('addTask').onclick=()=>tasks.add();$('resetTasks').onclick=()=>{if(confirm('Replace your task list with the suggested tasks?'))tasks.reset()};
+
+/* facts */
+const facts=rowTable('factTable','facts',[{type:'num'},{k:'place',label:'Place',ph:'Public Library'},{k:'fact',label:'Fact',ph:'Opened in 1938'},{k:'src',label:'Source',ph:'County Library System'},{k:'url',label:'Web address',ph:'https://...'}],{place:'',fact:'',src:'',url:''});
+$('addFact').onclick=()=>facts.add();
+
+/* AI log */
+const aiDefault=['Wrist flip','Walking in place','Scooping (digging)','Still'].map(a=>({act:a,samples:'',people:'',correct:''}));
+const ai=rowTable('aiTable','ailog',[{type:'num'},{k:'act',label:'Action',ph:'Move'},{type:'number',k:'samples',label:'Samples'},{type:'number',k:'people',label:'People'},{type:'number',k:'correct',label:'Correct out of 10',max:10}],{act:'',samples:'',people:'',correct:''},rows=>{
+ const m=$('aiMsg');const tested=rows.filter(r=>r.correct!==''&&r.correct!==undefined);if(!tested.length){m.className='result warn';m.textContent='No accuracy tests yet. Test each move 10 times.';return}
+ const weak=tested.filter(r=>+r.correct<9).map(r=>r.act||'(unnamed)'),avg=tested.reduce((a,r)=>a+Math.min(10,+r.correct),0)/tested.length*10;
+ const few=rows.filter(r=>r.people!==''&&+r.people<3).map(r=>r.act);
+ m.className='result'+(weak.length?' warn':'');m.textContent=`Average accuracy: ${Math.round(avg)}%.`+(weak.length?` Needs more training: ${weak.join(', ')}.`:' Every tested move is at 9/10 or better.')+(few.length?` Record more people for: ${few.join(', ')}.`:'')},aiDefault);
+$('addAI').onclick=()=>ai.add();
+
+const sig=rowTable('sigTable','signal',[{type:'num'},{k:'where',label:'Where',ph:'Classroom, inside LEGO diorama'},{k:'hint',label:'Hint threshold',ph:'e.g., -75'},{k:'catch',label:'Catch threshold',ph:'e.g., -55'},{type:'check',k:'ok',label:'Works'}],{where:'',hint:'',catch:'',ok:false});
+$('addSig').onclick=()=>sig.add();
+
+/* validation tests */
+const valDefault=[
+ ['Message from an unknown habitat ID','Ignore it; nothing changes'],['Weak signal (too far away)','Show nothing, or "?" in the hint zone only'],['Creature already caught','Show "Already caught!" and don\'t log it again'],['Low-confidence AI reading','Ignore it; don\'t count an attempt'],['Wrong move for this habitat','Show "Not quite" and add 1 to attempts'],['"Still" action detected','Do nothing; never counts as an attempt'],['Move detected outside a catch zone','Ignore it'],['Finish Line reached with 0 catches','Friendly message: "Catch a creature first!"']].map(([a,b])=>({bad:a,should:b,pass:false}));
+const vals=rowTable('valTable','validation',[{type:'num'},{k:'bad',label:'Bad input',ph:'Situation'},{k:'should',label:'Expected behavior',ph:'What should happen'},{type:'check',k:'pass',label:'Passes'}],{bad:'',should:'',pass:false},rows=>{$('valMsg').textContent=`${rows.filter(r=>r.pass).length} of ${rows.length} tests pass`},valDefault);
+$('addVal').onclick=()=>vals.add();
+
+/* orders */
+function perms(a){if(a.length<=1)return [a];return a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]))}
+function renderOrders(rows){const names=rows.map(r=>r.place.trim()||r.creature.trim()).filter(Boolean),box=$('orders'),m=$('orderMsg');if(!box)return;
+ if(names.length<2){box.innerHTML='';m.className='result warn';m.textContent='Add at least 2 habitats in the planner.';return}
+ if(names.length>4){box.innerHTML='';m.className='result warn';m.textContent=`${names.length} habitats make too many orders to list. Test a sample of orders, including reversed.`;return}
+ const done=store.get('orders',{}),list=perms(names);
+ box.innerHTML='<ul class="checklist" style="column-width:260px;column-gap:10px">'+list.map(p=>{const k=p.join(' → ');return `<li class="${done[k]?'done':''}" style="break-inside:avoid"><label><input type="checkbox" data-o="${esc(k)}"${done[k]?' checked':''}><span>${esc(k)} → Finish</span></label></li>`}).join('')+'</ul>';
+ const upd=()=>{const n=list.filter(p=>done[p.join(' → ')]).length;m.className='result'+(n<list.length?' warn':'');m.textContent=`${n} of ${list.length} orders tested.`};
+ box.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',()=>{done[cb.dataset.o]=cb.checked;cb.closest('li').classList.toggle('done',cb.checked);store.set('orders',done);upd()}));upd()}
+renderOrders(habs.rows());
+
+/* readme */
+$('buildReadme').onclick=()=>{const g=id=>$(id).value.trim();const team=['m1','m2','m3'].map(id=>$(id).value.trim()).filter(Boolean);
+ const sec=(t,v)=>v?`${t}\n${'-'.repeat(t.length)}\n${v}\n\n`:'';
+ let out=`${g('dName')||'Habitat Hunt'}\n${'='.repeat((g('dName')||'Habitat Hunt').length)}\nFBLA Exploring Coding & Programming, 2026-2027\nTopic: Adventure Awaits: Community Adventure Passport\n${team.length?'Team: '+team.join(', ')+'\n':''}${g('dSchool')?g('dSchool')+'\n':''}\n`;
+ out+=sec('What it does',g('dWhat'))+sec('How to set up and run',g('dHow'))+sec('Hardware and software',g('dHw'))+sec('Files included',g('dFiles'))+sec('Extensions and libraries',g('dExt'));
+ const fl=facts.rows().filter(f=>f.fact||f.src);if(fl.length)out+=sec('Sources for local facts',fl.map(f=>`- ${f.place}: ${f.fact} (${f.src}${f.url?', '+f.url:''})`).join('\n'));
+ out+=sec('Credits',g('dCredits'));out+='All code was written by the team members listed above.\n';$('readmeOut').value=out};
+$('copyReadme').onclick=()=>{const t=$('readmeOut');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){try{document.execCommand('copy')}catch(e2){}}};
+</script>
+<script>
+(function(){
+const phases=[{n:'Set-up',s:180,m:'Set up as a team. No adult help, and don\'t talk to the judges.'},{n:'Presentation',s:420,m:'Topic, live demo, code, report, wrap-up.'},{n:'Questions & Answers',s:180,m:"Answer the judges' questions. Everyone should answer at least one."}];
+let pi=0,left=180,tick=null;const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function draw(){const box=document.getElementById('timerBox');document.getElementById('phaseName').textContent=phases[pi].n;document.getElementById('clock').textContent=fmt(left);
+ document.querySelectorAll('#phaseTags span').forEach((s,i)=>s.classList.toggle('on',i===pi));box.classList.toggle('warn',pi===1&&left<=60&&left>0);box.classList.toggle('over',left===0);
+ let msg=phases[pi].m;if(pi===1&&left<=60&&left>0)msg='6-minute warning! Start your wrap-up. Time is called at 7:00.';if(left===0)msg=pi<2?'Time! '+phases[pi].n+' is over.':'Time! The event is finished.';
+ document.getElementById('timerMsg').textContent=msg;document.getElementById('tStart').textContent=tick?'Pause':'Start'}
+function stop(){clearInterval(tick);tick=null}function go(i){pi=i;left=phases[i].s;draw()}
+document.getElementById('tStart').onclick=()=>{if(tick){stop();draw();return}if(left===0){if(pi<2)go(pi+1);else return}
+ tick=setInterval(()=>{left--;if(left<=0){left=0;if(document.getElementById('tAuto').checked&&pi<2){draw();setTimeout(()=>{if(tick)go(pi+1)},1200)}else stop()}draw()},1000);draw()};
+document.getElementById('tNext').onclick=()=>go((pi+1)%3);document.getElementById('tReset').onclick=()=>{stop();go(0)};draw();
+
+const qs=["How does Habitat Hunt meet each part of the topic?","How did you train the AI model? How many examples did you record?","What happens if the AI misreads a correct move?","Show us a function. Why did you make it a function?","Where is the list of caught creatures stored, and why use an array?","How does the passport know which habitat is nearby?","How do you stop a player from catching the same creature twice?","What input validation does your program do?","What is the intelligent feature in your program?","How does the visitor number get back to the passport?","What happens to the data if the passport loses power?","What was the hardest bug you fixed, and how did you find it?","How did you test that new users can play without help?","How could a real library or city use this?","What would you add with more time?","Who did what on your team?","Why did you choose micro:bit and MakeCode?","How did you pick the real places and facts?"];
+let last=-1;document.getElementById('qNext').onclick=()=>{let i;do{i=Math.floor(Math.random()*qs.length)}while(i===last);last=i;document.getElementById('qCard').textContent=qs[i]};
+
+const quiz=[
+ ['Which is the best variable name?',['x','visitorNumber','thing2'],1,'Clear names earn comments/naming points and make code readable.'],
+ ['Why use a function like catchCreature?',['To make code longer','To group steps with one job so you can reuse them','Functions are required by micro:bit'],1,'Functions make code modular, which is its own 10-point rating line.'],
+ ['What is the best way to stop double catches?',['Hope players don\'t do it','Keep caught IDs in an array and check it first','Turn the passport off'],1,'Checking a list before adding is input validation and data storage together.'],
+ ['The AI reads a move with low confidence. What should the program do?',['Count it as a miss','Ignore it','Restart the game'],1,'Low-confidence readings are ignored so players aren\'t punished for AI mistakes.'],
+ ['What does a stronger radio signal usually mean?',['The beacon is closer','The battery is low','The radio group changed'],0,'Signal strength numbers closer to 0 usually mean closer.'],
+ ['When is the demo video due?',['December 1','January 19','February 22'],1,'The video link goes through Blue Panda by January 19. SLC is February 22.'],
+ ['There is no internet at the conference. Your program must...',['Run standalone, offline, with no errors','Use a phone hotspot','Load from YouTube'],0,'The rules require the solution to run standalone with no programming errors.'],
+ ['Which of these must you bring as documentation?',['A readme, source code, libraries used, and credits','Only the .hex files','Nothing'],0,'Comprehensive documentation is required by the guidelines.'],
+ ['What earns the top score for navigation?',['Lots of pages','An intelligent feature, like a hint system','Bright colors'],1,'Exceeds Expectations requires an intelligent feature such as an interactive Q&A or hints.'],
+ ['Who is allowed to write the code?',['The team members only','Our adviser','Anyone who helps'],0,'Advisers and other adults can give feedback, but students build it.']];
+const qb=document.getElementById('quizBox');
+qb.innerHTML=quiz.map((q,i)=>`<div class="quizq" id="qq${i}"><p>${i+1}. ${q[0]}</p>${q[1].map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')}<div class="explain">${q[3]}</div></div>`).join('')+'<button type="button" id="gradeBtn">Check my answers</button> <button class="secondary" type="button" id="resetQuizBtn">Try again</button><div id="quizResult" aria-live="polite"></div>';
+document.getElementById('gradeBtn').onclick=()=>{let s=0;quiz.forEach((q,i)=>{const c=document.querySelector(`input[name="q${i}"]:checked`),el=document.getElementById('qq'+i),ok=c&&+c.value===q[2];el.classList.toggle('right',!!ok);el.classList.toggle('wrong',!ok);if(ok)s++});
+ document.getElementById('quizResult').innerHTML=`<div class="result"><b>Your score: ${s} out of ${quiz.length}.</b><br>${s===quiz.length?'Excellent! You know the rules and the coding vocabulary.':'Read the explanations for the ones you missed, then try again.'}</div>`};
+document.getElementById('resetQuizBtn').onclick=()=>{qb.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);qb.querySelectorAll('.quizq').forEach(x=>x.classList.remove('right','wrong'));document.getElementById('quizResult').innerHTML=''};
+
+document.getElementById('glossarySearch').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#glossaryList .term').forEach(el=>{el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'})});
+
+const P='ccl_';const msg=(t,c)=>{const m=document.getElementById('backupMsg');m.style.display='';m.className='result'+(c?' '+c:'');m.textContent=t};
+document.getElementById('exportBtn').onclick=()=>{try{const data={};Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>data[k]=localStorage.getItem(k));
+ const blob=new Blob([JSON.stringify({app:'coding-lab',saved:new Date().toISOString(),data},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Coding_Lab_Backup_${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();msg('Backup downloaded. Save it to your Google Drive.')}catch(e){msg('Could not create a backup in this browser.','bad')}};
+document.getElementById('importFile').onchange=ev=>{const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=='coding-lab'||!j.data)throw 0;if(!confirm('Restore this backup? It replaces the work saved on this device.'))return;
+ Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>localStorage.removeItem(k));Object.entries(j.data).forEach(([k,v])=>{if(k.startsWith(P))localStorage.setItem(k,v)});location.reload()}catch(e){msg('That file is not a Coding Lab backup.','bad')}};r.readAsText(f)};
+document.getElementById('resetAll').onclick=()=>{if(!confirm('Erase all saved plans, logs, and checkmarks on this device? Download a backup first. This cannot be undone.'))return;try{Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
+})();
+</script>
+
+<script>
+/* print support */
+(function(){
+ const toast=document.createElement('div');toast.id='printToast';toast.setAttribute('role','status');document.body.append(toast);
+ let tmr;function say(t){toast.textContent=t;toast.style.display='block';clearTimeout(tmr);tmr=setTimeout(()=>toast.style.display='none',9000)}
+ const mac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent),key=mac?'Cmd+P':'Ctrl+P';
+ function prep(){
+  document.querySelectorAll('details').forEach(d=>{if(!d.open){d.dataset.wasClosed='1';d.open=true}});
+  document.querySelectorAll('table.tool td').forEach(td=>{const el=td.querySelector('input[type=text],input[type=number],input[type=date],select');if(!el)return;let s=td.querySelector('.printval');if(!s){s=document.createElement('span');s.className='printval';td.append(s)}s.textContent=el.value||'—'});
+  document.querySelectorAll('textarea').forEach(t=>{t.dataset.h=t.style.height||'';t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'});
+ }
+ function done(){
+  document.querySelectorAll('details[data-was-closed]').forEach(d=>{d.open=false;delete d.dataset.wasClosed});
+  document.querySelectorAll('textarea').forEach(t=>{t.style.height=t.dataset.h||''});
+ }
+ window.addEventListener('beforeprint',prep);window.addEventListener('afterprint',done);
+ let framed=false;try{framed=window.self!==window.top}catch(e){framed=true}
+ document.querySelectorAll('[onclick="window.print()"]').forEach(b=>{b.removeAttribute('onclick');b.addEventListener('click',()=>{
+  prep();
+  if(framed){say('Printing is blocked in this preview window. Open the page in its own browser tab, then press '+key+'.');}
+  else{say('If the print window does not open, press '+key+'.');}
+  try{window.print()}catch(e){say('Your browser blocked printing here. Press '+key+' instead.')}
+ })});
+})();
+</script>
+</body>
+</html>
